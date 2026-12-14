@@ -1,14 +1,14 @@
-# 08-3. 구글 로그인 연결
+## 08-3. 구글 로그인 연결
 
 "Google로 로그인" 버튼을 누르면 학생은 구글 화면을 거쳐 다시 우리 앱으로 돌아옵니다. 그 사이에 **Supabase 가 한 번 끼어듭니다.** 이 쪽에서는 그 길을 이해하고, 두 곳에 주소를 정확히 등록합니다.
 
-## 이 장에서 배울 것
+### 이 장에서 배울 것
 
 - 구글 → Supabase → 우리 앱, 두 단계로 돌아오는 길
 - Google Cloud 에 등록할 주소와 Supabase 에 등록할 주소 구분하기
 - 앱 코드가 로그인을 처리하는 방법(PKCE, 서명 쿠키)
 
-## 1. 돌아오는 길이 두 번
+### 1. 돌아오는 길이 두 번
 
 ```
 학생 ─ [Google로 로그인] ─▶ 우리 앱 /login/start
@@ -25,7 +25,7 @@
 
 가장 흔한 실수는 Google Cloud 에 **우리 앱 주소**를 넣는 것입니다. 구글은 Supabase 로만 돌려보내므로, 구글에는 Supabase 주소를 넣습니다.
 
-## 2. Google Cloud 설정
+### 2. Google Cloud 설정
 
 | 순서 | 누를 곳 |
 |---|---|
@@ -39,7 +39,7 @@
 - 화면 이름은 Google Cloud 개편에 따라 자주 바뀝니다. "OAuth 클라이언트 ID 만들기"를 찾으면 됩니다.
 - 앱이 요청하는 정보는 이메일과 이름뿐입니다. 민감한 권한을 요청하지 않으므로 구글 검수 없이 쓸 수 있습니다. 다만 앱이 "테스트" 상태면 등록한 테스트 사용자만 로그인되니, 시험이 끝나면 **앱 게시(프로덕션으로 푸시)** 를 누릅니다.
 
-## 3. Supabase 설정
+### 3. Supabase 설정
 
 | 순서 | 누를 곳 |
 |---|---|
@@ -50,7 +50,7 @@
 
 Supabase 는 `redirect_to` 로 받은 주소가 **Redirect URLs 목록에 있을 때만** 그곳으로 돌려보냅니다. 목록에 없으면 Site URL 로 보내 버리므로, 로그인한 뒤 엉뚱한 주소로 가면 이 목록부터 확인합니다.
 
-## 4. 핵심 코드: 로그인 시작 (app/auth.py)
+### 4. 핵심 코드: 로그인 시작 (app/auth.py)
 
 ```python
 def make_pkce() -> tuple[str, str]:
@@ -91,7 +91,7 @@ def authorize_url(cfg: Config, challenge: str) -> str:
 
 `verifier` 는 주소에 들어가지 않고, 서명된 쿠키(`mt_pkce`, 10분 유효)에만 담겨 브라우저에 잠시 머뭅니다.
 
-## 5. 핵심 코드: 돌아왔을 때 (app/server.py)
+### 5. 핵심 코드: 돌아왔을 때 (app/server.py)
 
 ```python
     async def callback(request: Request):
@@ -136,14 +136,14 @@ def authorize_url(cfg: Config, challenge: str) -> str:
 | `pkce_cookie_missing` | 로그인을 시작한 주소와 돌아온 주소가 다름(예: `localhost` 로 시작해 `127.0.0.1` 로 복귀). 08-4 참고 |
 | `pkce_cookie_invalid_or_expired` | 구글 화면에서 10분 넘게 머묾. 다시 시도 |
 
-## 실습
+### 실습
 
 1. Google Cloud 와 Supabase 에 등록한 주소를 아래 빈칸에 직접 적어 보고, 어느 쪽이 Supabase 주소이고 어느 쪽이 우리 앱 주소인지 짝을 맞춰 보세요.
    - Google Cloud Authorized redirect URI: `______________________`
    - Supabase Redirect URLs: `______________________`
 2. `app/auth.py` 의 `SESSION_TTL` 을 찾아, 학생이 한 번 로그인하면 몇 시간 동안 다시 로그인하지 않아도 되는지 확인하세요.
 
-## 1권에서 더 보기
+### 1권에서 더 보기
 
 - 1권 10-1 구글 OAuth(PKCE)와 세션 쿠키
 - 1권 10-2 서버와 보호 경로

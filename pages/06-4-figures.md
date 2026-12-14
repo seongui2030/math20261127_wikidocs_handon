@@ -1,15 +1,15 @@
-# 06-4. 그림 문항 실습: 22_aihub_b_figures.py
+## 06-4. 그림 문항 실습: 22_aihub_b_figures.py
 
 04는 그림이 있어야 풀리는 문항을 B 등급으로 따로 두었습니다(06-2). 좌표평면 위의 점, 평행선과 각처럼 **그림 없이는 문제가 성립하지 않는** 문항입니다. 라벨에는 그림이 글자로 들어 있지 않고 "좌표평면 위에 … 점 P 가 표시된 그림"이라는 설명과 그림의 위치(상자 좌표)만 있습니다. `scripts/22_aihub_b_figures.py` 는 원천 그림에서 **그 상자 부분만 잘라** 문항에 붙입니다. 같은 김에 21과 같은 보정 규칙을 적용하고, 쓸 수 없는 문항은 뺍니다.
 
-## 이 장에서 배울 것
+### 이 장에서 배울 것
 
 - 22 실행과 결과 읽기 (남김 16 · 뺌 4)
 - 원천 그림 아래쪽의 정답이 보이지 않게, 그림 상자만 자르기
 - `--raw` · `--fig-dir` · `--units` 의 뜻
 - 그림 파일 이름과 앱이 그림을 찾는 방법
 
-## 따라 하기
+### 따라 하기
 
 ```powershell
 python scripts\22_aihub_b_figures.py --src practice_data\norm\aihub_B.jsonl --out practice_data\norm\aihub_B_sel.jsonl --ov practice_data\none.jsonl --units M17,M22 --raw "practice_data\aihub_sample\3.개방데이터\1.데이터" --fig-dir practice_data\figures
@@ -26,7 +26,7 @@ python scripts\22_aihub_b_figures.py --src practice_data\norm\aihub_B.jsonl --ou
 
 `--raw` 는 라벨 폴더가 아니라 **원천** 쪽을 가리킨다는 점에 주의합니다. 22는 B 문항의 `source_meta.zip`(예: `TL_05…객관식.zip`)에서 `TL_` 을 `TS_` 로 바꿔 원천 zip을 찾고, `json` 이름의 `.json` 을 `.png` 로 바꿔 그림을 꺼냅니다(06-1의 짝 규칙).
 
-## 화면·결과
+### 화면·결과
 
 ```
 남김 16 / 뺌 4 -> practice_data\norm\aihub_B_sel.jsonl
@@ -48,7 +48,7 @@ m1_000042_1.png  m1_000046_1.png  m1_000048_1.png … m1_000080_1.png
 
 이름은 `학년 코드_문항 번호_그림 순서.png` 입니다. 문항 하나에 그림 상자가 둘이면 `_1`, `_2` 가 생깁니다.
 
-### 원천 그림과 잘라 낸 그림
+#### 원천 그림과 잘라 낸 그림
 
 | 원천 그림 (TS zip 안의 PNG) | 잘라 낸 그림 (`figures\m1_000042_1.png`) |
 |---|---|
@@ -57,7 +57,7 @@ m1_000042_1.png  m1_000046_1.png  m1_000048_1.png … m1_000080_1.png
 
 원천 그림 아래쪽에는 빨간 글씨로 **정답 ②** 와 풀이가 찍혀 있습니다. 잘라 낸 그림에는 그림 상자 부분만 있습니다. 지문과 보기는 이미 글자로 있으므로(`stem_md`, `choices`) 그림에서 다시 보여 줄 필요가 없습니다. 학생 화면에는 지문과 보기는 글자로, 그림은 잘라 낸 그림 칸에 따로 나옵니다.
 
-### 결과 문항 한 줄에 더해지는 것
+#### 결과 문항 한 줄에 더해지는 것
 
 ```json
 {
@@ -77,7 +77,7 @@ m1_000042_1.png  m1_000046_1.png  m1_000048_1.png … m1_000080_1.png
 - `show_item_image: false` 는 "원천 그림을 통째로 보여 주지 말 것"이라는 표시입니다. 풀이 화면(`app/main.py`)은 잘라 낸 그림(`figure_paths`)이 없고 이 값이 참일 때만 원본 문항 그림 전체를 보여 줍니다.
 - `figure_description` 은 라벨에 있던 그림 설명을 그대로 옮긴 것입니다. 그림 파일이 없어도 어떤 그림이 필요한 문항인지 글자로 알 수 있습니다.
 
-## 핵심 코드: 빼기 순서와 그림 자르기 (scripts/22_aihub_b_figures.py)
+### 핵심 코드: 빼기 순서와 그림 자르기 (scripts/22_aihub_b_figures.py)
 
 ```python
 SKIP_FLAGS = {"choices_are_figures": "보기가 그림", "mc_without_choices": "객관식인데 보기 없음",
@@ -123,13 +123,13 @@ SKIP_FLAGS = {"choices_are_figures": "보기가 그림", "mc_without_choices": "
 - **원본 zip은 읽기만 합니다.** 압축을 풀지 않고 zip 안의 PNG를 메모리에서 바로 엽니다. 실제 AI Hub 원천 zip은 수십 GB라서 풀어 두면 디스크를 많이 차지합니다.
 - 기본 단원(`UNITS`)은 실제 데이터에서 A 문항만으로는 카드가 비던 단원들입니다(`M17,M22,M23,…`). 예시 데이터에는 M17·M22만 있으므로 `--units M17,M22` 로 줍니다. 초등은 `--units all --strict` 로 씁니다(1권 07-5).
 
-## 직접 해 보기
+### 직접 해 보기
 
 1. `practice_data\figures\` 의 그림을 몇 장 열어, 아래쪽에 정답이나 풀이가 남아 있지 않은지 확인합니다.
 2. `practice_data\norm\aihub_B_sel_excluded.jsonl` 을 열어 빠진 4문항의 번호를 확인합니다. 그중 하나(`EX_중등_1_000044`)에 손 보정 파일(06-3 형식)로 `solution_md` 를 적고 22를 `--ov` 로 다시 실행해 봅니다. 남김이 **16 그대로**입니다. 22는 04가 남긴 `solution_missing` 표시를 손 보정보다 먼저(② 단계) 보기 때문입니다. 지금의 22는 해설 없는 그림 문항을 손 보정으로 살릴 수 없습니다. 손 보정에 `solution_md` 가 있으면 ② 단계의 '해설 없음'을 건너뛰도록 고치는 것은 앞으로의 개선 거리입니다.
 3. `--units M17` 로 실행해 M17만 처리되는 것을 확인합니다. 실행이 끝나면 위의 원래 명령으로 다시 실행해 결과를 되돌려 둡니다(체험 모드가 M17·M22 결과를 함께 씁니다).
 
-## 1권에서 더 보기
+### 1권에서 더 보기
 
 - 1권 05-3 그림 문항(B) 고르기와 그림 자르기: 22_aihub_b_figures.py
 - 1권 09-3 그림 불러오기: images.py (로컬 폴더와 Storage)

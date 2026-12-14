@@ -1,15 +1,15 @@
-# 08-6. Hugging Face Space 배포
+## 08-6. Hugging Face Space 배포
 
 내 PC 의 앱은 PC 를 끄면 멈춥니다. Hugging Face Space 는 앱을 24시간 켜 두는 무료 서버입니다. 이 쪽에서는 Space 를 만들고, 변수와 비밀을 넣고, 코드를 보낸 뒤 학생 계정으로 확인합니다.
 
-## 이 장에서 배울 것
+### 이 장에서 배울 것
 
 - Space 만들기(Docker)와 공개 범위
 - Variables 와 Secrets 에 넣을 것
 - `deploy_hf.ps1` 로 코드 보내기, Logs 읽기
 - `/healthz` 와 학생 계정으로 확인하기
 
-## 1. Space 만들기
+### 1. Space 만들기
 
 | 순서 | 고를 것 |
 |---|---|
@@ -23,7 +23,7 @@
 
 Space 주소는 `https://〈아이디〉-〈space이름〉.hf.space` 입니다(예: 아이디 `teacher-kim`, 이름 `math-tutor` → `https://teacher-kim-math-tutor.hf.space`).
 
-## 2. Variables 와 Secrets
+### 2. Variables 와 Secrets
 
 Space → **Settings → Variables and secrets** 에 넣습니다.
 
@@ -43,7 +43,7 @@ Space → **Settings → Variables and secrets** 에 넣습니다.
 - `DEMO` 는 넣지 않습니다. 넣어도 운영 키가 있으면 안전장치가 실행을 막습니다.
 - 값을 붙여 넣을 때 앞뒤 공백이나 줄바꿈이 섞이기 쉽습니다. `FIGURE_BASE_URL` 은 코드가 공백을 지우지만(08-5), 다른 값도 한 번 더 확인합니다.
 
-### Supabase 주소 설정 바꾸기
+#### Supabase 주소 설정 바꾸기
 
 Supabase → **Authentication → URL Configuration**:
 
@@ -52,7 +52,7 @@ Supabase → **Authentication → URL Configuration**:
 
 `http://localhost:7860/auth/callback` 은 지우지 않고 그대로 둡니다. 내 PC 에서 계속 시험할 수 있습니다.
 
-## 3. Dockerfile: Space 가 앱을 띄우는 방법
+### 3. Dockerfile: Space 가 앱을 띄우는 방법
 
 Space 는 저장소의 `Dockerfile` 대로 앱을 만듭니다.
 
@@ -85,7 +85,7 @@ CMD ["python", "-m", "app.server"]
 - **`app` 과 `configs` 폴더만** 복사합니다. `scripts`, `data`, `practice_data`, 명단 CSV 는 이미지에 들어가지 않습니다.
 - 마지막 줄이 08-4 에서 내 PC 로 실행한 `python -m app.server` 와 같습니다. 내 PC 에서 되면 Space 에서도 됩니다.
 
-## 4. 코드 보내기: deploy_hf.ps1
+### 4. 코드 보내기: deploy_hf.ps1
 
 Hugging Face → **Settings → Access Tokens** 에서 **Write** 권한 토큰을 만듭니다(비밀번호 관리자에 저장).
 
@@ -127,7 +127,7 @@ git branch -D hf-deploy | Out-Null
 
 `git push` 는 GitHub 에, `deploy_hf.ps1` 은 Space 에 보냅니다. **GitHub 에 push 해도 앱은 바뀌지 않습니다.**
 
-## 5. Logs 와 healthz
+### 5. Logs 와 healthz
 
 Space 화면 위쪽 **Logs** 를 엽니다. Build 가 끝나고 Container 에 다음 줄이 나오면 서버가 뜬 것입니다(첫 빌드는 몇 분 걸림).
 
@@ -144,7 +144,7 @@ INFO:     Uvicorn running on http://0.0.0.0:7860 (Press CTRL+C to quit)
 
 `ok` 한 단어가 나오면 서버가 살아 있는 것입니다. 로그인도, DB 도 거치지 않는 가장 단순한 확인입니다.
 
-### Logs 에서 자주 보는 줄
+#### Logs 에서 자주 보는 줄
 
 | 줄 | 뜻 | 할 일 |
 |---|---|---|
@@ -154,17 +154,17 @@ INFO:     Uvicorn running on http://0.0.0.0:7860 (Press CTRL+C to quit)
 | `[그림 실패] aihub/b/…: HTTPError …` (뒤에 Storage 응답과 주소) | 그 그림이 Storage 에 없음 | 08-5 `check_figs.py` |
 | `[조회 실패] 표=…` | 그 표를 만드는 SQL 을 실행하지 않음 | 08-1 |
 
-## 6. 학생처럼 들어가 보기
+### 6. 학생처럼 들어가 보기
 
 **Hugging Face 화면 안(액자)이 아니라** `https://〈아이디〉-〈space이름〉.hf.space` 를 주소창에 직접 입력해 엽니다. Space 화면 안에서는 브라우저가 로그인 쿠키를 막아 로그인이 되지 않습니다. 그래서 로그인 화면에 "로그인 화면이 안 열리면 주소창에 〈주소〉 를 직접 입력하세요"라는 안내가 있습니다(08-3 그림).
 
-1. 관리자 계정으로 로그인 → 영역·단원 카드, `🛠️ 관리자`·`📊 통계` 확인
+1. 관리자 계정으로 로그인 → 영역·단원 카드, 🛠️ `관리자`·📊 `통계` 확인
 2. 시험용 학생 계정으로 로그인 → 카드가 보이고 문제를 풀 수 있는지, 그림 문항에 그림이 나오는지
 3. 휴대폰으로도 같은 주소를 열어 봄
 
 여기까지 되면 08-2 의 **전체 명단**을 올리고, 학생들에게 주소를 안내합니다. 주소는 QR 코드로 만들어 교실에 붙이면 편합니다.
 
-## 7. 배포한 뒤에 바꾸는 법
+### 7. 배포한 뒤에 바꾸는 법
 
 | 바꾼 것 | 할 일 |
 |---|---|
@@ -177,13 +177,13 @@ INFO:     Uvicorn running on http://0.0.0.0:7860 (Press CTRL+C to quit)
 - 무료 Space 는 한동안 접속이 없으면 잠듭니다. 첫 학생이 열 때 깨어나는 데 시간이 조금 걸립니다.
 - 운영하며 생기는 오류 신고 처리와 문항 고치기는 9장에서 다룹니다.
 
-## 실습
+### 실습
 
 1. `/healthz` 를 열어 `ok` 를 확인하고, Logs 에서 `Uvicorn running` 줄을 찾아 보세요.
 2. 코드에서 아무 글자나 고치고 **커밋하지 않은 채** `deploy_hf.ps1` 을 실행해, 어떤 메시지로 멈추는지 확인하세요.
 3. Space 화면 안(액자)에서 로그인을 눌렀을 때와 주소를 직접 열었을 때를 비교해 보세요.
 
-## 1권에서 더 보기
+### 1권에서 더 보기
 
 - 1권 12-4 Hugging Face Space 만들기와 변수
 - 1권 12-5 deploy_hf.ps1 로 배포하고 Logs 로 문제 찾기

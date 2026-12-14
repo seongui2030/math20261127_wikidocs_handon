@@ -1,11 +1,11 @@
-# 10-10. 실습: JSON·JSONL, 관계형 데이터베이스, Storage 손으로 해 보기
+## 10-10. 실습: JSON·JSONL, 관계형 데이터베이스, Storage 손으로 해 보기
 
 이 책에서 문항 파일(`.jsonl`)을 Supabase 의 `questions` 표에 넣고(08-5), 그림을 `figures` 버킷에 올렸습니다(07장). 명령은 따라 했지만 "JSONL 이 뭐지?", "표에 넣는다는 게 무슨 뜻이지?" 하는 물음이 남았을 수 있습니다. 이 쪽에서는 **설치도, 인터넷도, Supabase 계정도 없이** 파이썬만으로 그 세 그릇을 직접 만져 봅니다.
 
 - 개념 설명과 이 앱의 실제 코드는 1권 15-9 에 있습니다. 이 쪽은 손으로 해 보는 쪽입니다.
 - 데이터베이스를 처음 배우는 고등학생도 따라 할 수 있게 썼습니다. 수업 1~2차시(50분 기준) 분량입니다.
 
-## 이 장에서 배울 것
+### 이 장에서 배울 것
 
 - JSON 의 값 6종류와 파이썬 값의 대응, 자주 하는 문법 실수 세 가지
 - JSONL 을 한 줄씩 읽고, 고장 난 줄만 건너뛰는 방법
@@ -13,7 +13,7 @@
 - `SELECT`·`JOIN`·`GROUP BY`·`UPSERT`
 - Storage 의 버킷·경로·공개 주소, 표에는 그림 대신 **경로**만 넣는 까닭
 
-## 준비물
+### 준비물
 
 | 준비물 | 어디에 |
 |---|---|
@@ -36,9 +36,9 @@
 
 > **왜 SQLite 인가요?** Supabase 의 데이터베이스는 PostgreSQL 입니다. 연습할 때마다 Supabase 에 표를 만들 수는 없으므로, 파이썬에 들어 있는 관계형 데이터베이스 **SQLite** 로 같은 개념을 연습합니다. 표·키·제약 조건·SQL 은 같고, 오류 메시지 글자와 몇몇 문법이 조금 다릅니다(맨 아래 표).
 
-## 0. 압축 풀기
+### 0. 압축 풀기
 
-### 파일 위치
+#### 파일 위치
 
 이 책 저장소를 `D:\math20261127_wikidocs_handon` 에 받았을 때의 전체 경로입니다. 다른 곳에 받았다면 앞부분만 바꾸어 읽으세요.
 
@@ -56,7 +56,7 @@
 explorer D:\math20261127_wikidocs_handon\downloads
 ```
 
-### 압축 풀기
+#### 압축 풀기
 
 위키독스에서 내려받았다면 압축파일이 `내려받기`(`$HOME\Downloads`) 폴더에 있습니다.
 
@@ -73,9 +73,8 @@ $env:PYTHONIOENCODING = "utf-8"
   ```
 - `PYTHONIOENCODING` 은 PowerShell 창에서 한글이 깨지지 않게 합니다. 창을 새로 열면 다시 입력합니다.
 
----
 
-## 1단계. JSON: 규칙대로 쓴 데이터 한 덩어리
+### 1단계. JSON: 규칙대로 쓴 데이터 한 덩어리
 
 ```powershell
 python step1_json.py
@@ -100,7 +99,7 @@ python step1_json.py
    {"unit_id": M23}       -> Expecting value (위치 12)
 ```
 
-### 읽는 법
+#### 읽는 법
 
 - **1)** `json.loads` 는 JSON **텍스트**(글자)를 파이썬 **값**으로 바꿉니다(**역직렬화**). JSON 의 **객체** `{…}` 는 파이썬 `dict` 가 됩니다.
 - **2)** JSON 값은 여섯 종류뿐입니다: 객체·배열·문자열·수·참거짓·null. 각각 `dict`·`list`·`str`·`int`(또는 `float`)·`bool`·`None` 이 됩니다. JSON 은 `true`·`null` 처럼 **소문자**, 파이썬은 `True`·`None` 처럼 대문자로 시작하는 것도 눈여겨보세요.
@@ -115,9 +114,8 @@ python step1_json.py
 
 > **생각해 보기**: 2번 실수의 메시지가 왜 "쉼표가 남았다"가 아니라 "큰따옴표로 감싼 속성 이름이 와야 한다"일까요? 해석기는 쉼표를 보고 **다음 키가 올 것**이라고 기대했는데 `}` 가 왔기 때문입니다. 오류 메시지는 "무엇을 기대했는데 무엇이 왔는가"로 읽으면 쉽습니다.
 
----
 
-## 2단계. JSONL: 한 줄에 JSON 하나
+### 2단계. JSONL: 한 줄에 JSON 하나
 
 ```powershell
 python step2_jsonl.py
@@ -140,7 +138,7 @@ python step2_jsonl.py
    my_questions.jsonl: 6줄
 ```
 
-### 핵심 코드
+#### 핵심 코드
 
 ```python
 def read_jsonl(path):
@@ -161,7 +159,7 @@ def read_jsonl(path):
 - `yield` 는 값을 목록에 모으지 않고 **하나씩 내보내는** 제너레이터를 만듭니다. 5,555줄짜리 파일도 메모리를 조금만 씁니다.
 - 고장 난 줄에서 멈추지 않고 `None` 을 내보내서, 부르는 쪽이 **나머지 줄은 계속 읽습니다**(2번 결과).
 
-### 읽는 법
+#### 읽는 법
 
 - **2)** `broken.jsonl` 은 네 줄짜리인데 2번째 줄 끝에 쉼표가 있고, 3번째 줄은 비어 있습니다(빈 줄은 오류가 아니라 그냥 건너뜁니다). 2번째 줄만 빠지고 1·4번째 줄(문항 2개)은 읽혔습니다. JSON 배열 하나로 저장했다면 쉼표 하나 때문에 **파일 전체**를 못 읽었을 것입니다.
 - **3)** JSONL 파일 **전체**는 JSON 이 아닙니다. 첫 줄을 다 읽은 뒤 두 번째 줄에서 "남는 데이터(`Extra data`)"가 있다고 막힙니다.
@@ -169,9 +167,8 @@ def read_jsonl(path):
 
 > `my_questions.jsonl` 은 이 단계를 실행하면 새로 생기는 파일입니다. 지워도 됩니다.
 
----
 
-## 3단계. 관계형 데이터베이스: 규칙을 스스로 지키는 표
+### 3단계. 관계형 데이터베이스: 규칙을 스스로 지키는 표
 
 ```powershell
 python step3_tables.py
@@ -200,7 +197,7 @@ python step3_tables.py
    [{"source_ref": "q003", "unit_id": "M23", "choices": ["① 0", "② 1", "③ 2", "④ 3", "⑤ 무수히 많다"]}]
 ```
 
-### 3-1. 표 만들기: 스키마
+#### 3-1. 표 만들기: 스키마
 
 ```sql
 create table units (
@@ -253,7 +250,7 @@ create table attempts (
 
 > 실제 앱의 `questions` 표는 `id`(UUID) 를 기본 키로 쓰고 `(source, source_ref)` 에는 `unique` 를 겁니다. 여기서는 간단히 하려고 `(source, source_ref)` 를 바로 기본 키로 했습니다. 둘 다 "같은 원본 문항이 두 번 들어가지 않는다"는 점은 같습니다.
 
-### 3-2. 넣기: JSON·JSONL → 표
+#### 3-2. 넣기: JSON·JSONL → 표
 
 ```python
 units = json.loads((HERE / "units.json").read_text(encoding="utf-8"))
@@ -267,7 +264,7 @@ for q in rows:
 - `:unit_id` 처럼 쓰면 dict 의 같은 이름 키 값이 들어갑니다. 값을 SQL 글자에 직접 이어 붙이지 않고 이렇게 **자리표시자**(placeholder)로 넘겨야 따옴표가 든 값도 안전합니다.
 - 선택지 목록은 표의 칸 하나에 **JSON 글자**로 넣습니다. PostgreSQL 은 이런 칸을 위한 `jsonb` 자료형이 따로 있습니다(1권 15-9 의 3-7).
 
-### 3-3. 골라 보기·잇기·묶어 세기
+#### 3-3. 골라 보기·잇기·묶어 세기
 
 ```sql
 select source_ref, difficulty, answer from questions where unit_id = 'M23' order by source_ref
@@ -287,7 +284,7 @@ order by u.sort_order
 - `group by`: 같은 단원끼리 **묶고**, `count`·`sum` 으로 셉니다. `coalesce(값, 0)` 은 값이 null 이면 0 을 씁니다.
 - 결과 "삼각형의 작도 시도 3 · 정답 1": M23 문항(q003, q004)에 대한 풀이 기록 3건 중 정답 1건입니다. 이 앱이 단원별 정답률로 단원 띠를 칠하는 것(02-2 의 `UNIT_RATE`)도 같은 원리입니다.
 
-### 3-4. 제약 조건이 막아 주는 실수 (가장 중요)
+#### 3-4. 제약 조건이 막아 주는 실수 (가장 중요)
 
 5번 결과의 네 줄은 모두 **데이터베이스가 스스로 거부한 것**입니다. 프로그램에 실수가 있어도 잘못된 데이터가 들어가지 않습니다.
 
@@ -300,7 +297,7 @@ order by u.sort_order
 
 Supabase 에 문항을 올리다가 이런 메시지가 나오면, 데이터베이스가 **고장 난 것이 아니라 규칙을 지킨 것**입니다. 메시지에 적힌 규칙과 열 이름을 보고 JSONL 의 그 줄을 고치면 됩니다.
 
-### 3-5. UPSERT: 있으면 고치고, 없으면 넣기
+#### 3-5. UPSERT: 있으면 고치고, 없으면 넣기
 
 ```sql
 insert into questions (source, source_ref, unit_id, difficulty, qtype, stem_md, answer)
@@ -320,7 +317,7 @@ Prefer: resolution=merge-duplicates      ← 겹치면 고치기 (--refresh)
 Prefer: resolution=ignore-duplicates     ← 겹치면 건드리지 않기 (기본)
 ```
 
-### 3-6. 표 → JSON
+#### 3-6. 표 → JSON
 
 7번 결과처럼 표의 한 행은 JSON 객체 하나, 여러 행은 JSON 배열이 됩니다. 이 앱이 Supabase 에서 표를 읽을 때 받는 응답이 정확히 이 모양입니다. 정리하면 이 앱의 데이터는 이렇게 돕니다.
 
@@ -328,9 +325,8 @@ Prefer: resolution=ignore-duplicates     ← 겹치면 건드리지 않기 (기�
 JSONL 파일 ─(한 줄씩 읽기·POST)─▶ 표 ─(GET 응답)─▶ JSON ─▶ 파이썬 list[dict] ─▶ 학생 화면
 ```
 
----
 
-## 4단계. Storage: 그림은 사물함에, 표에는 번호표만
+### 4단계. Storage: 그림은 사물함에, 표에는 번호표만
 
 ```powershell
 python step4_storage.py
@@ -365,9 +361,8 @@ def public_url(path):
 - **2)** 내 PC(Windows)에서는 `.PNG` 와 `.png` 를 같은 파일로 보지만, Supabase Storage 는 **대소문자까지 똑같아야** 같은 객체입니다. 내 PC 에서 잘 되던 그림이 배포 뒤에 안 나온다면 경로의 대소문자부터 확인하세요. Supabase Storage 는 객체가 없을 때 404 가 아니라 `400` 과 `{"error":"not_found"}` 를 돌려줍니다.
 - **3)** 그림은 표에 넣기엔 크고(실제 문항 그림은 수십~수백 KB), 경로는 수십 바이트입니다. 표는 **어느 문항에 어떤 그림**이라는 관계만, Storage 는 **파일 자체**를 맡습니다. 그래서 이 책의 순서는 늘 **그림 먼저 올리고 → 문항 적재**입니다. 순서를 바꾸면 표에는 경로가 있는데 Storage 에는 파일이 없는 문항이 생깁니다.
 
----
 
-## 5. 연습 문제
+### 5. 연습 문제
 
 `step3_tables.py` 맨 아래에 줄을 덧붙여 풀어 보세요. **답은 아래에 있지만, 먼저 직접 써 보세요.** (6번 UPSERT 가 q004 를 `mid` 로 바꾸므로, 1번 답은 6번 **앞**에 넣어 실행한 결과입니다.)
 
@@ -408,9 +403,8 @@ print(db.execute("""select student, count(*), sum(correct) from attempts
 
 </details>
 
----
 
-## 6. SQLite 와 PostgreSQL(Supabase) 차이
+### 6. SQLite 와 PostgreSQL(Supabase) 차이
 
 | 항목 | 이 실습(SQLite) | 실제 앱(PostgreSQL) |
 |---|---|---|
@@ -423,7 +417,7 @@ print(db.execute("""select student, count(*), sum(correct) from attempts
 | 읽고 쓰는 방법 | 파이썬 `sqlite3` 로 SQL 직접 | SQL Editor, 또는 웹 주소(PostgREST) |
 | 누가 무엇을 볼지 | 없음 | 행 수준 보안(RLS) |
 
-## 7. 수업에서 쓸 때 (선생님께)
+### 7. 수업에서 쓸 때 (선생님께)
 
 | 차시 | 활동 | 확인할 것 |
 |---|---|---|
@@ -433,7 +427,7 @@ print(db.execute("""select student, count(*), sum(correct) from attempts
 - 더 나아가: 08-1 에서 만든 Supabase 프로젝트의 **Table Editor** 에서 `units`·`questions` 표를 열어, 이 실습의 표와 같은 구조인지 비교해 보게 하세요. 학생 계정으로는 관리자 열쇠(Secret key)를 절대 주지 않습니다.
 - 개념 정리와 용어표는 1권 15-9 의 7절에 있습니다.
 
-## 다시 만들기 (저장소 관리자)
+### 다시 만들기 (저장소 관리자)
 
 `downloads/data-basics/` 의 파일을 고친 뒤 압축을 다시 만듭니다.
 
