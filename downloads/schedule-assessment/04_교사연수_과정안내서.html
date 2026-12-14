@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>교사 연수 과정안내서 — 바이브 코딩으로 가르치고 평가하기</title>
+<style>
+@page{size:A4;margin:16mm 18mm}
+body{font-family:"Malgun Gothic","맑은 고딕",sans-serif;font-size:10pt;line-height:1.5;color:#111;max-width:174mm;margin:auto}
+.hd{position:relative;margin-top:4mm}
+.hd .tag{display:inline-block;font-weight:bold;font-size:11.5pt;border:1.5px solid #000;border-bottom:none;padding:0.5mm 30mm 0.5mm 2mm;
+  background:linear-gradient(160deg,#fff 85%,#000 85.5%,#fff 86%)}
+.hd .title{border:1.5px solid #000;background:#e9eef8;text-align:center;font-size:17pt;font-weight:bold;padding:2mm;margin-left:0}
+h2{font-size:11pt;margin:5mm 0 2mm}
+table{width:100%;border-collapse:collapse}
+table.ov{border:2px solid #000}
+table.ov td{border:1px solid #333;padding:3mm 3mm}
+table.ov td.k{width:22mm;text-align:center;font-weight:bold;font-size:9.5pt}
+table.ov td.big{font-size:12.5pt;font-weight:bold}
+table.tt{border:1.5px solid #000;font-size:9pt}
+table.tt th{border:1px solid #333;background:#f2f2f2;padding:2mm}
+table.tt td{border:1px solid #333;padding:1.5mm 2mm;text-align:center;vertical-align:middle}
+table.tt td.n{font-weight:bold;width:8mm}
+table.tt td.t{width:19mm;font-size:8.5pt}
+table.tt td.s{width:40mm}
+table.tt td.d{width:62mm}
+table.el{font-size:9.5pt;margin-top:2mm}
+table.el th,table.el td{border:1px solid #333;padding:0.5mm 2mm}
+table.el td.c{text-align:center;width:14mm}
+.place{border:2px solid #000;padding:2mm 3mm;background:#f6f6f6}
+.place .map{border:1px solid #000;height:46mm;margin:2mm 0 0;display:flex;align-items:center;justify-content:center;color:#888;background:#fff}
+ul{margin:0;padding-left:5mm}
+.info b{display:block;margin-top:2mm}
+.blue{color:#1a3fd0}
+.pb{page-break-before:always}
+hr{border:none;border-top:1px solid #000;margin:6mm 0 2mm}
+</style></head><body>
+
+<div class="hd"><div class="tag">2026학년도 ○○교육청 교원 직무연수</div><div class="title">과정안내서</div></div>
+
+<h2>1. 과정 개요</h2>
+<table class="ov">
+<tr><td class="k" style="height:14mm">과정명</td><td colspan="2" class="big">바이브 코딩으로 가르치고 평가하기: 오늘 점심 카드에서 학교 연간 일정까지</td></tr>
+<tr><td class="k" style="height:36mm">과정설명</td><td colspan="2">생성형 인공지능 코딩 도우미가 코드를 빠르게 써 주는 교실에서, 학생이 ‘무엇을 만들지 정하고 맞는지 판단하는’ 역량을 어떻게 가르치고 평가할지 다루는 과정입니다. 학교 급식 API 로 ‘오늘 점심 카드’를 테스트 주도 개발(TDD)로 함께 만들고, 이어서 나이스 학사일정으로 ‘학교 연간 일정’ 과제를 직접 풀어 본 뒤, 같은 과제로 교육과정 문서·교사 질문·이원목적분류표·논술형 문항·채점 기준표를 설계하는 과정을 처음부터 끝까지 실습합니다.</td></tr>
+<tr><td class="k" style="height:32mm">학습목표</td><td colspan="2"><ul>
+<li>테스트 먼저(빨강 → 초록 → 회귀)와 Given–When–Then 으로 작은 기능을 만드는 순서를 익힌다</li>
+<li>AI 코딩 도우미에게 ‘계획 먼저 → 승인 → 테스트 먼저’로 일을 시키고, 산출물을 근거로 검증한다</li>
+<li>학교 연간 일정 과제로 성취기준, 명료화·성찰 질문, 이원목적분류표, 논술형 문항, 채점 기준표를 설계한다</li>
+<li>숨은 테스트를 이용한 자동 채점과 AI 활용 과제의 공정성 확보 방안을 적용한다</li></ul></td></tr>
+<tr><td class="k" style="height:26mm">학습대상</td><td colspan="2"><ul>
+<li>정보·인공지능 교과 교사, 인공지능 융합 교육을 계획하는 교과 교사</li>
+<li>파이썬 기초 문법(조건문·함수)을 한 번이라도 다뤄 본 교사(처음이면 사전 학습 이수)</li>
+<li>개인 노트북 지참 가능자(Python 3.10 이상, VS Code 설치 — 사전 안내 메일 참고)</li></ul></td></tr>
+<tr><td class="k" rowspan="2">선후수<br>과정정보</td><td style="text-align:center;font-weight:bold;height:9mm">선수과정</td><td style="text-align:center;font-weight:bold">후수과정</td></tr>
+<tr><td style="text-align:center;height:18mm">AI 코딩 도우미와 파이썬 기초(사전 이러닝, 8H)</td><td style="text-align:center">우리 학교 학습 앱 배포와 운영<br>(Supabase·Hugging Face Space)</td></tr>
+</table>
+
+<h2 class="pb">2. 세부 시간표</h2>
+<table class="tt">
+<tr><th>일자</th><th>차시</th><th>시간</th><th>주제(차시명)</th><th>상세 학습 내용 및 핵심 키워드</th></tr>
+<tr><td rowspan="8"><b>1일차</b></td><td class="n">1</td><td class="t">09:00-10:00</td><td class="s">왜 바이브 코딩 교육과정인가</td><td class="d">AI 가 코드를 쓰는 교실에서 사람에게 남는 역량. 키워드: 요구사항, 검증, 판단의 책임</td></tr>
+<tr><td class="n">2</td><td class="t">10:00-11:00</td><td class="s">실습 환경과 첫 테스트</td><td class="d">Python·VS Code 확인, 압축 풀기, 첫 실행. 키워드: unittest, FAILED·ERROR·OK, Traceback</td></tr>
+<tr><td class="n">3</td><td class="t">11:00-12:00</td><td class="s">TDD 와 BDD</td><td class="d">채점 기준표 비유, 빨강 → 초록 → 다듬기. 키워드: 단위 테스트, Given–When–Then, 회귀</td></tr>
+<tr><td class="n">4</td><td class="t">13:00-14:00</td><td class="s">오늘 점심 카드 ① 빨강·초록</td><td class="d">급식 API 응답 정리를 테스트로. 키워드: 가짜 응답(mock), 의존성 주입, 망가뜨려 보기</td></tr>
+<tr><td class="n">5</td><td class="t">14:00-15:00</td><td class="s">오늘 점심 카드 ② 새 요구 더하기</td><td class="d">석식·알레르기 경고를 테스트 먼저. 키워드: 요구 변경, 테스트 추가, 회귀 확인</td></tr>
+<tr><td class="n">6</td><td class="t">15:00-16:00</td><td class="s">AI 코딩 도우미와 협업</td><td class="d">계획 먼저 → 승인 → 테스트 먼저, 작업 규칙 파일. 키워드: AGENTS.md, 프롬프트 틀, 권한 확인</td></tr>
+<tr><td class="n">7</td><td class="t">16:00-17:00</td><td class="s">안전한 실패와 보안</td><td class="d">API 가 멈춰도 화면은 열리게, 키·개인정보 보호. 키워드: 캐시, 우아한 실패, XSS, 환경변수</td></tr>
+<tr><td class="n">8</td><td class="t">17:00-18:00</td><td class="s">1일차 정리와 수업 적용</td><td class="d">점심 카드 3차시 수업안 검토. 키워드: 차시 계획, 활동지, 진로 연계</td></tr>
+<tr><td rowspan="7"><b>2일차</b></td><td class="n">9</td><td class="t">09:00-10:00</td><td class="s">학교 연간 일정 과제 ① 규칙표</td><td class="d">나이스 학사일정 응답과 규칙표 읽기. 키워드: 분류, 우선순위, 경계 사례</td></tr>
+<tr><td class="n">10</td><td class="t">10:00-11:00</td><td class="s">학교 연간 일정 과제 ② 직접 풀기</td><td class="d">학생 입장에서 테스트 5개 추가 → AI 와 구현 → 초록. 키워드: 활동지, 판단 기록</td></tr>
+<tr><td class="n">11</td><td class="t">11:00-12:00</td><td class="s">교육과정 설계</td><td class="d">성격·목표, 내용 체계, 자율 성취기준과 해설. 키워드: 핵심 아이디어, 지식·이해, 과정·기능, 가치·태도</td></tr>
+<tr><td class="n">12</td><td class="t">13:00-14:00</td><td class="s">명료화·성찰 질문 설계</td><td class="d">TDD 단계별 질문, 개념 이해 확인 질문과 오개념 신호. 키워드: 비계 설정, 메타인지, 관찰 기록</td></tr>
+<tr><td class="n">13</td><td class="t">14:00-15:00</td><td class="s">이원목적분류표와 논술형 문항</td><td class="d">내용 × 행동 영역 배점 설계, 조건이 있는 논술 문항 만들기. 키워드: 타당도, 난이도, 문항 조건</td></tr>
+<tr><td class="n">14</td><td class="t">15:00-16:00</td><td class="s">채점 방법과 채점 기준표</td><td class="d">숨은 테스트 자동 채점, 분석적 채점, 2인 채점. 키워드: 신뢰도, 채점자 간 일치, 이의 신청</td></tr>
+<tr><td class="n">15</td><td class="t">16:00-17:00</td><td class="s">평가 설계 발표와 이수 평가</td><td class="d">우리 학교용 수행평가 계획 발표·상호 피드백, 이수 평가. 키워드: AI 활용 과제의 공정성, 개인정보 보호</td></tr>
+</table>
+
+<h2 class="pb">3. 교육 장소</h2>
+<div class="place"><b>○○교육연수원 ○○관 컴퓨터실</b><br>(주소: ○○시 ○○구 ○○로 00) / 건물위치 약도 참조
+<div class="map">[ 약도 넣는 자리 ]</div></div>
+
+<h2>4. 기타 안내</h2>
+<p>해당 교육과정은 파이썬 기초와 AI 코딩 도우미 사용 경험을 필요로 하는 과정입니다.<br>이에 따라 사전 이러닝 과정을 별도로 운영할 예정입니다.<br><u>학습이 필요하신 경우, 아래 신청서를 통해 신청해 주시기 바랍니다.</u></p>
+<p class="blue">(신청서 주소를 넣는 자리)</p>
+<p>이러닝 과정은 본 교육과정과 별도로 이수 처리되며, 해당 교육과정 신청자를 위해 제공됩니다.</p>
+<p>이러닝 과정: AI 코딩 도우미와 파이썬 기초 <b>(8차시/시간)</b></p>
+<table class="el">
+<tr><th>차시</th><th>차시명</th></tr>
+<tr><td class="c">1</td><td>파이썬 설치와 VS Code 시작하기</td></tr>
+<tr><td class="c">2</td><td>변수·조건문·반복문 다시 보기</td></tr>
+<tr><td class="c">3</td><td>함수와 딕셔너리, JSON 읽기</td></tr>
+<tr><td class="c">4</td><td>PowerShell 에서 파이썬 실행하기, 압축 풀기</td></tr>
+<tr><td class="c">5</td><td>unittest 로 첫 테스트 만들기</td></tr>
+<tr><td class="c">6</td><td>AI 코딩 도우미 설치와 권한 창 읽기</td></tr>
+<tr><td class="c">7</td><td>공공 데이터 API(나이스 교육정보 개방포털) 둘러보기</td></tr>
+<tr><td class="c">8</td><td>AI 활용 수업에서의 개인정보 보호와 저작권</td></tr>
+</table>
+<hr>
+
+<div class="info">
+<b>[교육 안내 사항]</b>
+<b>강의실 안내</b>
+- 세부 강의실 등은 교육 시작 전 공지사항을 통해 별도로 안내드리오니 반드시 확인해 주시기 바랍니다.
+<b>교육 방식</b>
+- 본 과정은 집합 연수로 운영되며, <span class="blue">교육 운영 여건에 따라 일부 차시는 실시간 원격으로 바뀔 수 있습니다.</span>
+<b>실습 자료</b>
+- 실습 압축파일(meal-card-tdd.zip)과 평가 문서 묶음은 연수 당일 배부합니다. 실제 학교 코드·인증키 없이 예시 자료로 실습합니다.<br>
+- 교육 일정 변경 또는 불참 등 변동사항이 있는 경우에는 반드시 사전에 담당자에게 연락하여 주시기 바랍니다.
+<b>준비물</b>
+- <span class="blue">개인 노트북(Python 3.10 이상, VS Code 설치)과 충전기를 지참해 주시기 바랍니다. AI 코딩 도우미 계정은 선택이며, 없어도 모든 실습이 가능합니다.</span>
+<b>실습 환경:</b> 노트북을 지참하기 어려운 경우 연수원 컴퓨터를 사용할 수 있습니다(사전 신청).
+<br><br><b>AI 도구에 본인이나 학생의 개인정보, 학교 코드, 인증키를 입력하지 않습니다. 타 교육생의 교육에 피해를 주거나 원활한 교육 운영을 저해하는 경우에는 운영자의 판단에 따라 퇴소 조치될 수 있습니다.</b>
+<br><br><b>[이수 기준 안내]</b>
+수료 조건: 전체 교육 시간의 90% 이상 출석 및 이수 평가(우리 학교용 수행평가 계획 제출·발표, 60점 이상) 시 이수 가능<br>
+출결 관리: 지각, 외출, 조퇴는 전체 시간의 10% 이내에서만 허용되며, 사유 발생 시 운영담당자에게 사전에 문의해 주시기 바랍니다.
+<br><br><b>[문의처]</b>
+○○교육연수원 담당자 ○○○ (☎ 000-000-0000)
+</div>
+</body></html>

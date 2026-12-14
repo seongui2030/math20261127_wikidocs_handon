@@ -1,0 +1,20 @@
+[
+  {
+    "unit_id": "M21",
+    "name_ko": "기본 도형",
+    "level": "middle",
+    "sort_order": 21
+  },
+  {
+    "unit_id": "M23",
+    "name_ko": "삼각형의 작도",
+    "level": "middle",
+    "sort_order": 23
+  },
+  {
+    "unit_id": "M30",
+    "name_ko": "자료의 정리와 해석",
+    "level": "middle",
+    "sort_order": 30
+  }
+]

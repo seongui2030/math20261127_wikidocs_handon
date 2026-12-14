@@ -1,0 +1,31 @@
+{
+  "mealServiceDietInfo": [
+    {
+      "head": [
+        {
+          "list_total_count": 1
+        },
+        {
+          "RESULT": {
+            "CODE": "INFO-000",
+            "MESSAGE": "정상 처리되었습니다."
+          }
+        }
+      ]
+    },
+    {
+      "row": [
+        {
+          "ATPT_OFCDC_SC_CODE": "X00",
+          "SD_SCHUL_CODE": "0000000",
+          "SCHUL_NM": "예시고등학교",
+          "MMEAL_SC_CODE": "2",
+          "MMEAL_SC_NM": "중식",
+          "MLSV_YMD": "20261201",
+          "DDISH_NM": "쌀밥(자율:잡곡밥)m <br/>로제매콤짬뽕국m (5.6.9.10.13.17.18)<br/>꽈리초메추리알조림m (1.5.6.13)<br/>감자만두찜/간장m (1.5.6.10.16.18)<br/>깡총돈까스m (1.2.5.6.10.12.13.18)<br/>배추김치(완) (9)<br/>고들빼기김치(완) (9)<br/>흑당버블라떼m (2)",
+          "CAL_INFO": "837.7 Kcal"
+        }
+      ]
+    }
+  ]
+}

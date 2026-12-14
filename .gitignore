@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 10-8 실습: 실행하면 생기는 파일
+downloads/meal-card-tdd/**/preview.html
+
+# 10-9 평가: 교사용 풀이·채점용 숨은 테스트 (학생에게 공개하지 않음)
+#   경로: D:\math20261127_wikidocs_handon\downloads\schedule-assessment\teacher
+#   들어 있는 것: schedule_solution.py(풀이), test_hidden.py(숨은 테스트 13개), schedule_sample.json
+#   이 폴더는 git 에 올라가지 않으므로 학교 PC·USB 등에 따로 보관하세요.
+#   저장소에서 지워지는 것이 아니라 '새로 올리지 않는' 것입니다. 이미 커밋했다면 git rm -r --cached 로 빼야 합니다.
+downloads/schedule-assessment/teacher/
+
+# 개인 메모
+월요일질문할내용정리.md
