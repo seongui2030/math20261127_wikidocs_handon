@@ -1,14 +1,12 @@
-## 01-5. 환경변수와 설정 위치 한눈에 보기
-
 앱은 **환경변수**로 동작을 바꿉니다. 같은 코드가 내 PC 에서는 체험 모드로, 학교 서버(Hugging Face Space)에서는 구글 로그인과 Supabase 로 돌아가는 것도 환경변수 덕분입니다. 이 쪽은 실습과 배포에서 만나는 설정을 한곳에 모은 **참고표**입니다. 처음에는 훑어보기만 하고, 8장에서 배포할 때 다시 돌아와 쓰면 됩니다.
 
-### 이 장에서 배울 것
+## 이 장에서 배울 것
 
 - 설정을 넣는 곳(내 PC PowerShell 창, Hugging Face Space, Dockerfile, 각 서비스 대시보드)
 - 환경변수마다 값의 모양, 넣는 곳, 코드에서 읽는 곳, 쓰임
 - 비밀 값(Secret)과 공개해도 되는 값(Variable)의 구분
 
-### 1. 설정 파일·설정 화면 목록
+## 1. 설정 파일·설정 화면 목록
 
 | 설정 위치 | 무엇을 정하나 | 언제 | 비밀 값이 들어가나 |
 |---|---|---|---|
@@ -25,11 +23,11 @@
 | AI Hub 마이페이지 | 데이터 내려받기용 API 키 | 07-1 | 예 |
 | `.gitignore` (저장소 안) | GitHub 에 올리지 않을 것(명단·데이터·키 파일) | 이미 들어 있음 | 아니요 |
 
-### 2. 환경변수 표
+## 2. 환경변수 표
 
 **넣는 곳** 칸의 "Variable"·"Secret" 은 Hugging Face Space 설정 화면의 두 칸을 말합니다. Secret 은 넣은 뒤 다시 볼 수 없고 로그에도 찍히지 않습니다.
 
-#### 운영 (학교 서버·운영 작업)
+### 운영 (학교 서버·운영 작업)
 
 | 환경변수 | 값의 예 | 넣는 곳 | 코드에서 읽는 곳 | 쓰임 |
 |---|---|---|---|---|
@@ -44,7 +42,7 @@
 | `REPORT_NOTIFY_URL` | `https://script.google.com/macros/s/…/exec` | Space Secret (선택) | `app/reports.py` | 오류 신고 메일 알림(Apps Script). 없으면 알림만 건너뜀 |
 | `REPORT_NOTIFY_TOKEN` | 긴 무작위 문자열 | Space Secret (선택) | `app/reports.py` | 위 알림의 확인용 값(Apps Script 와 같은 값) |
 
-#### 서버 기본값 (보통 바꾸지 않음)
+### 서버 기본값 (보통 바꾸지 않음)
 
 | 환경변수 | 값 | 넣는 곳 | 코드에서 읽는 곳 | 쓰임 |
 |---|---|---|---|---|
@@ -54,7 +52,7 @@
 | `PORT` | `7860` | `Dockerfile` / 내 PC 창 | `app/server.py`, `app/main.py` | 포트 번호 |
 | `CONCURRENCY` | `30` (기본) | Space Variable (선택) | `app/main.py` | 동시에 처리할 풀이 요청 수 |
 
-#### 실습·체험 (내 PC)
+### 실습·체험 (내 PC)
 
 | 환경변수 | 값의 예 | 넣는 곳 | 코드에서 읽는 곳 | 쓰임 |
 |---|---|---|---|---|
@@ -64,7 +62,7 @@
 | `TEACHER_PASSWORD` | 아무 비밀번호 | 내 PC 창 (선택) | `app/main.py` | `python -m app.main` 을 비밀번호로 잠글 때(개발용) |
 | `AIHUB_APIKEY` | AI Hub API 키 | Git Bash 창 (`export`) | `aihubshell` (AI Hub 제공 스크립트) | AI Hub 데이터 내려받기(07-1) |
 
-### 3. 넣는 방법
+## 3. 넣는 방법
 
 내 PC (PowerShell, 그 창에서만 유효):
 
@@ -76,7 +74,7 @@ Remove-Item Env:SUPABASE_URL           # 이 창에서 지우기
 
 Hugging Face Space: Settings → Variables and secrets → **New variable** 또는 **New secret** → 이름과 값 → 저장 → Space 가 다시 시작되며 반영됩니다.
 
-### 핵심 설명
+## 핵심 설명
 
 - **비밀 값은 두 곳에만 둡니다**: 내 PC 의 PowerShell 창(창을 닫으면 사라짐)과 Space 의 Secret. 코드·`.env` 파일·GitHub·채팅·스크린숏에는 두지 않습니다.
 - 환경변수 이름은 모두 `app/auth.py` 의 `Config.from_env()` 와 각 파일 맨 위 설명에 적혀 있습니다. 설정이 빠지면 서버가 `[중단] 환경변수가 필요합니다: …` 로 무엇이 빠졌는지 알려 주며 멈춥니다(1권 01-3).

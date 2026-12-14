@@ -1,5 +1,3 @@
-## 09-2. 문항 수정 반영과 재시작
-
 09-1 에서 "이 문항은 정말 틀렸다" 고 판정했다면 고쳐야 합니다. 고치는 곳은 **DB 가 아니라 내 PC 의 손 보정 파일**입니다. 보정 파일로 적재 파일을 다시 만들고, 그 파일로 DB 를 갱신한 뒤, Space 를 다시 시작합니다. 이 쪽에서는 그 한 바퀴를 예시 데이터로 따라 하고, 각 단계가 왜 필요한지 확인합니다.
 
 ```
@@ -7,14 +5,14 @@
                → (뺀 문항이 있으면) 07 퇴역 → Space Restart → 관리자: 다시 공개 + 수정 완료
 ```
 
-### 이 장에서 배울 것
+## 이 장에서 배울 것
 
 - 왜 DB 를 직접 고치지 않고 손 보정 파일을 고치는가
 - `06 --refresh` 와 `--with-solution` 이 각각 무엇을 갱신하는가
 - 문항을 뺄 때의 `07_retire_missing.py`
 - 왜 Space 를 다시 시작해야 하는가
 
-### 1. 왜 손 보정 파일인가
+## 1. 왜 손 보정 파일인가
 
 Supabase 의 Table Editor 에서 문항 글자를 바로 고칠 수도 있습니다. 그런데 그렇게 하면 다음에 21·06 을 다시 돌릴 때 내 PC 의 파일이 DB 를 **원래의 틀린 글자로 덮어씁니다.** 고친 기록도 남지 않습니다.
 
@@ -26,11 +24,11 @@ Supabase 의 Table Editor 에서 문항 글자를 바로 고칠 수도 있습니
 
 **원칙: 고치는 곳은 하나(손 보정 파일), DB 는 그 결과를 받기만 합니다.**
 
-### 2. 따라 하기: 해설이 없다는 신고
+## 2. 따라 하기: 해설이 없다는 신고
 
 예시 데이터의 `EX_중등_1_000029`(M10 일차방정식)는 해설이 없습니다. 학생이 "💬 기타 — 해설이 없어요" 라고 신고했다고 합시다.
 
-#### ① 문항 확인과 풀이
+### ① 문항 확인과 풀이
 
 `report_lookup.py`(09-1) 로 찾은 문항입니다.
 
@@ -38,7 +36,7 @@ Supabase 의 Table Editor 에서 문항 글자를 바로 고칠 수도 있습니
 - 보기: ① $x=4$ ② $x=-4$ ③ $x=6$ ④ $x=5$ ⑤ $x=3$ / 정답 `1`
 - 직접 풀이: $7x=28$, $x=4$ → ①. 저장된 정답과 맞습니다.
 
-#### ② 손 보정 파일에 한 줄
+### ② 손 보정 파일에 한 줄
 
 `practice_data\my_overrides.jsonl`(실제 학교에서는 `tools\review\` 의 손 보정 묶음)에 한 줄을 더합니다.
 
@@ -46,7 +44,7 @@ Supabase 의 Table Editor 에서 문항 글자를 바로 고칠 수도 있습니
 {"source_ref": "EX_중등_1_000029", "solution_md": "$7x-2=26$ 에서 $7x=28$ 이므로 $x=4$", "note": "신고(해설 없음) -> 직접 씀, 12-10"}
 ```
 
-#### ③ 21 다시 실행
+### ③ 21 다시 실행
 
 ```powershell
 python scripts\21_aihub_fix.py --src practice_data\norm\aihub_A.jsonl --out practice_data\norm\aihub_A_fixed.jsonl --ov practice_data\my_overrides.jsonl
@@ -59,7 +57,7 @@ python scripts\21_aihub_fix.py --src practice_data\norm\aihub_A.jsonl --out prac
 
 `ov_solution_md: 1` 이 생기고, 해설 없음이 16 → 15 로 줄었습니다(06-3 의 첫 실행은 16).
 
-#### ④ 06 으로 DB 갱신: 먼저 `--dry-run`
+### ④ 06 으로 DB 갱신: 먼저 `--dry-run`
 
 ```powershell
 python scripts\06_load_supabase.py --file practice_data\norm\aihub_A_fixed.jsonl --refresh --with-solution --dry-run
@@ -77,7 +75,7 @@ python scripts\06_load_supabase.py --file practice_data\norm\aihub_A_fixed.jsonl
 [중단] 환경변수 SUPABASE_URL, SUPABASE_SERVICE_KEY 를 먼저 설정하세요. (파일 맨 위 설명 참고)
 ```
 
-### 3. `--refresh` 와 `--with-solution`
+## 3. `--refresh` 와 `--with-solution`
 
 06 은 세 가지 방식으로 돌아갑니다.
 
@@ -87,7 +85,7 @@ python scripts\06_load_supabase.py --file practice_data\norm\aihub_A_fixed.jsonl
 | `--refresh` | 내용(지문·보기·정답·단원·난이도 등)만 덮어씀 | 넣음 |
 | `--refresh --with-solution` | 위 내용 + **해설**도 덮어씀 | 넣음 |
 
-#### 핵심 코드: 갱신할 때 보내는 열
+### 핵심 코드: 갱신할 때 보내는 열
 
 `scripts/06_load_supabase.py`
 
@@ -106,7 +104,7 @@ CONTENT_COLS = ("source", "source_ref", "source_meta", "grade_code", "unit_id", 
 - 지문·보기·정답만 고쳤다면 `--refresh` 만으로 충분합니다. 붙여도 해롭지는 않지만, 다른 곳에서 해설을 고친 문항이 있다면 그것까지 파일 내용으로 덮어씁니다.
 - 그림 문항(B) 파일은 따로 실행합니다(08-5, 06 은 한 번에 추가 열 구성이 같은 파일만).
 
-### 4. 문항을 뺄 때: 07 퇴역
+## 4. 문항을 뺄 때: 07 퇴역
 
 고칠 수 없는 문항은 손 보정에 `"exclude": "사유"` 를 적어 21 결과에서 뺍니다. 그런데 06 은 **파일에 없는 문항을 DB 에서 지우지 않습니다.** 뺀 문항이 DB 에 그대로 남아 계속 출제됩니다. 이때 `07_retire_missing.py` 를 씁니다.
 
@@ -120,7 +118,7 @@ python scripts\07_retire_missing.py --file data\aihub_normalized\aihub_A_fixed.j
 - 주어진 파일에 들어 있는 학년의 문항만 대상입니다. 중·고등 파일만 주면 초등은 건드리지 않습니다.
 - 07 은 DB 를 읽어 비교하므로 미리보기도 Supabase 변수가 필요합니다. 이 책의 예시는 DB 에 연결하지 않아 출력을 싣지 않았습니다(미확인). 미리보기에 나온 퇴역 수가 내가 뺀 수와 같은지 꼭 확인한 뒤 `--apply` 합니다.
 
-### 5. Space 다시 시작
+## 5. Space 다시 시작
 
 DB 를 고쳤는데 학생 화면이 그대로라면 정상입니다. 앱은 **시작할 때 한 번** 문항을 모두 읽어 메모리에 둡니다(`app/main.py` 가 처음 실행될 때 문항 풀을 만듦). 매 문제마다 DB 를 묻지 않으므로 학생이 많아도 빠르지만, DB 가 바뀐 것은 다시 시작해야 반영됩니다.
 
@@ -135,7 +133,7 @@ Space → **Settings → Restart**(08-6). Logs 에 `Uvicorn running` 이 다시 
 
 재시작은 1~2분 걸리고, 그동안 접속한 학생은 잠깐 기다립니다. 수업 시간을 피해 쉬는 시간이나 방과 후에 합니다.
 
-### 6. 마무리: 관리자 화면 정리
+## 6. 마무리: 관리자 화면 정리
 
 재시작한 뒤 관리자 **🚩 오류 신고** 에서 그 문항을 엽니다.
 
@@ -145,7 +143,7 @@ Space → **Settings → Restart**(08-6). Logs 에 `Uvicorn running` 이 다시 
 
 순서가 중요합니다. 고치기 전에 다시 공개하면 틀린 문항이 학생에게 다시 나갑니다.
 
-### 7. 실제 학교 파일에서는
+## 7. 실제 학교 파일에서는
 
 예시 데이터와 실제 학교 데이터는 파일 위치만 다릅니다.
 
@@ -157,13 +155,13 @@ Space → **Settings → Restart**(08-6). Logs 에 `Uvicorn running` 이 다시 
 
 `report_lookup.py` 가 만든 묶음의 '고치는 방법' 줄에 그 문항에 맞는 순서가 적혀 있습니다. 그대로 따라 하면 됩니다.
 
-### 실습
+## 실습
 
 1. 2절을 따라 한 뒤 `aihub_A_fixed.jsonl` 에서 `EX_중등_1_000029` 를 찾아 `solution_md` 와 `source_meta.fix` 를 확인하세요.
 2. `my_overrides.jsonl` 에 다른 문항 하나를 `"exclude"` 로 더하고 21 을 다시 돌려, 줄 수(114 → 113)와 `aihub_excluded.jsonl` 을 확인하세요. 실제 DB 였다면 다음에 무엇을 해야 하는지(07) 말해 보세요.
 3. 06 을 `--refresh` 만, `--refresh --with-solution` 으로 각각 `--dry-run` 해 보고, 화면 출력이 같은 까닭을 생각해 보세요. (`--dry-run` 은 형식과 개수만 확인합니다. 어떤 열을 보낼지는 실제 실행 때 정해집니다.)
 
-### 1권에서 더 보기
+## 1권에서 더 보기
 
 - 1권 12-2 문항 적재와 퇴역: 06·07
 - 1권 15-3 운영 DB 가 로컬 보정본보다 뒤처짐
