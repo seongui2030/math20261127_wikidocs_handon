@@ -20,11 +20,11 @@
 
 체험 모드에서 학생 `1학년 1반 9번` 으로 들어가 **🔁 반복 오답 → 문제 보고 다시 풀기** 를 누릅니다. 아래 🚩 칸을 펼쳐 유형 다섯 가지 중 하나를 고릅니다. 한 줄 설명은 적어도 되고 안 적어도 됩니다.
 
-![학생 신고 화면](../assets/09-1-student-report.png)
+![학생 신고 화면](../assets/09-1-student-report-v2.png)
 
 **신고 보내기** 를 누르면 고맙다는 안내가 나옵니다.
 
-![신고 뒤 안내](../assets/09-1-student-thanks.png)
+![신고 뒤 안내](../assets/09-1-student-thanks-v2.png)
 
 | 상황 | 학생이 보는 안내 |
 |---|---|
@@ -69,11 +69,11 @@ def should_hide(reports: list[dict]) -> bool:
 
 관리자로 들어가 위 메뉴 **🚩 오류 신고** 를 누릅니다. 신고가 문항별로 묶여 나오고, 처리할 것이 위에 옵니다.
 
-![신고 목록](../assets/09-1-admin-list.png)
+![신고 목록](../assets/09-1-admin-list-v2.png)
 
 문항 번호를 누르면 상세 화면입니다. 학생 화면에는 없는 **정답과 해설**, 그리고 신고 내역(시각·신고자 역할·유형·화면·제출 전후·메모)이 함께 보입니다. 신고자 이름은 나오지 않고 역할(학생·교사)만 나옵니다.
 
-![신고 상세](../assets/09-1-admin-detail.png)
+![신고 상세](../assets/09-1-admin-detail-v2.png)
 
 맨 위의 두 가지로 처리합니다.
 
@@ -84,7 +84,7 @@ def should_hide(reports: list[dict]) -> bool:
 
 숨기면 제목 옆 표시가 '출제 중' 에서 '🙈 숨김' 으로 바뀝니다.
 
-![숨긴 뒤](../assets/09-1-admin-hidden.png)
+![숨긴 뒤](../assets/09-1-admin-hidden-v2.png)
 
 ## 4. 판정: 정말 틀렸나
 
