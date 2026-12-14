@@ -64,7 +64,7 @@ PowerShell 창에서 `Ctrl+C` 를 누릅니다.
 
 ## 핵심 코드
 
-### scripts\demo.ps1
+### `scripts\demo.ps1`
 
 ```powershell
 param([int]$Port = 7860)
