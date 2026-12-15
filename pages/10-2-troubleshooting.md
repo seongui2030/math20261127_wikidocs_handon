@@ -19,7 +19,7 @@
 | `git status` 에 내 것이 아닌 파일이 잔뜩 | 다른 git 저장소 폴더 안에 풂 | `D:\연수` 처럼 빈 폴더에 다시 풀기 | 01-2 |
 | `Activate.ps1` 에서 "이 시스템에서 스크립트를 실행할 수 없으므로…" | PowerShell 실행 정책 | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` 뒤 다시 켜기 | 01-3 |
 | `python` 을 찾을 수 없음, 또는 Microsoft Store 가 열림 | 설치 때 PATH 체크를 안 함 | Python 을 다시 설치하며 **Add python.exe to PATH** 체크 | 01-1 |
-| 테스트 중간에 `[조회 실패]`, `[로그인 거절]`, `[그림 실패]` 줄 | 실패 상황을 일부러 만들어 시험하는 중 | 정상. 마지막 두 줄 `Ran 490 tests …`, `OK` 만 봄 | 01-3 |
+| 테스트 중간에 `[조회 실패]`, `[로그인 거절]`, `[그림 실패]` 줄 | 실패 상황을 일부러 만들어 시험하는 중 | 정상. 마지막 두 줄 `Ran 491 tests …`, `OK` 만 봄 | 01-3 |
 | 테스트 마지막이 `FAILED (failures=…)` | 패키지 설치 누락, 다른 폴더에서 실행, 코드를 고침 | `FAIL:` 줄의 테스트 이름을 봄. 고친 코드가 없으면 압축을 새로 풀어 처음부터 | 01-3 |
 | `.ps1` 안내 글자가 `泥댄뿕 紐⑤뱶` 처럼 깨짐 | PowerShell 5.1 이 BOM 없는 UTF-8 을 옛 인코딩으로 읽음 | VS Code 에서 **UTF-8 with BOM** 으로 다시 저장 | 01-3 |
 | 첫 `git push` 가 거절됨 | GitHub 저장소를 README 등과 함께 만들어 비어 있지 않음, 또는 주소의 아이디가 틀림 | `git remote -v` 로 주소 확인. GitHub 에서 아무것도 체크하지 않은 빈 저장소로 다시 만들기 | 01-4 |

@@ -127,7 +127,7 @@ git push
 
 ## 직접 해 보기
 
-1. `PROJECT_STATUS.md` 의 "1. 지금 상태"에 테스트 결과(`Ran 490 tests … OK`)와 오늘 날짜를 적고, 위의 세 줄로 올려 봅니다.
+1. `PROJECT_STATUS.md` 의 "1. 지금 상태"에 테스트 결과(`Ran 491 tests … OK`)와 오늘 날짜를 적고, 위의 세 줄로 올려 봅니다.
 2. GitHub 저장소 화면에서 `practice_data` 폴더가 **없는** 것을 확인합니다.
 3. 집 PC 에서 이어 하려면:
 

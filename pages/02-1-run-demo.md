@@ -16,7 +16,7 @@ python -m venv .venv                                       # 이 실습 전용 �
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip   # 옛 pip 는 한글 주석 때문에 설치가 멈춤 (01-3)
 pip install -r requirements.txt
-python -m unittest discover -s tests                       # 마지막 줄: Ran 490 tests ... OK
+python -m unittest discover -s tests                       # 마지막 줄: Ran 491 tests ... OK
 powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
 ```
 

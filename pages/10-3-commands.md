@@ -12,7 +12,7 @@
 | `python -m pip install --upgrade pip` | 저장소(가상환경 켠 뒤) | pip 를 최신으로(옛 pip 는 한글 주석에서 cp949 오류) | 01-3 |
 | `pip install -r requirements.txt` | 저장소 | 앱 패키지 설치 | 01-3 |
 | `pip install pillow pdfplumber` | 저장소 | 그림·PDF 도구 설치 | 01-3 |
-| `python -m unittest discover -s tests` | 저장소 | 자체 테스트 (마지막 줄 `Ran 490 tests … OK`) | 01-3 |
+| `python -m unittest discover -s tests` | 저장소 | 자체 테스트 (마지막 줄 `Ran 491 tests … OK`) | 01-3 |
 | `git init` / `git add .` / `git commit -m "실습 시작"` | 저장소 | 내 저장소로 만들기 | 01-4 |
 | `git branch -M main` | 저장소 | 기본 가지 이름을 main 으로 | 01-4 |
 | `git remote add origin https://github.com/〈아이디〉/math-ai-tutor-2022.git` | 저장소 | GitHub 저장소 연결 | 01-4 |
