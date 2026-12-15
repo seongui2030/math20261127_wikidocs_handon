@@ -38,7 +38,7 @@ Supabase 의 Table Editor 에서 문항 글자를 바로 고칠 수도 있습니
 
 ### ② 손 보정 파일에 한 줄
 
-`practice_data\my_overrides.jsonl`(실제 학교에서는 `tools\review\` 의 손 보정 묶음)에 한 줄을 더합니다.
+`practice_data\my_overrides.jsonl`(실제 학교에서는 `tools\review\` 의 손 보정 묶음)에 한 줄을 더합니다. 06-3 에서 만든 이 파일에는 이미 두 줄(`EX_중등_1_000009` 해설, `EX_중등_1_000019` 제외)이 있으니 그 아래에 붙입니다. 06-3 직접 해 보기 1 에서 이 줄을 이미 넣었다면 더하지 않아도 됩니다(같은 줄이 두 번 있어도 결과는 같습니다).
 
 ```json
 {"source_ref": "EX_중등_1_000029", "solution_md": "$7x-2=26$ 에서 $7x=28$ 이므로 $x=4$", "note": "신고(해설 없음) -> 직접 씀, 12-10"}
@@ -51,11 +51,11 @@ python scripts\21_aihub_fix.py --src practice_data\norm\aihub_A.jsonl --out prac
 ```
 
 ```
-114 -> 114행 practice_data\norm\aihub_A_fixed.jsonl
-보정: {'R2_answer_label': 12, 'ov_solution_md': 1, 'R1_sub_label': 6, 'R6_stem_number': 6} | 해설 없음 남은 수: 15
+114 -> 113행 practice_data\norm\aihub_A_fixed.jsonl
+보정: {'R2_answer_label': 12, 'ov_solution_md': 2, 'excluded:해설': 1, 'R1_sub_label': 6, 'R6_stem_number': 6} | 해설 없음 남은 수: 13
 ```
 
-`ov_solution_md: 1` 이 생기고, 해설 없음이 16 → 15 로 줄었습니다(06-3 의 첫 실행은 16).
+`ov_solution_md` 가 2(000009 와 000029)가 되고, 해설 없음이 14 → 13 으로 하나 줄었습니다. 줄을 더하기 전에는 `ov_solution_md: 1`, `해설 없음 남은 수: 14` 입니다. 113행인 것은 06-3 에서 `EX_중등_1_000019` 를 뺐기 때문입니다(`excluded:해설: 1`).
 
 ### ④ 06 으로 DB 갱신: 먼저 `--dry-run`
 
@@ -64,8 +64,8 @@ python scripts\06_load_supabase.py --file practice_data\norm\aihub_A_fixed.jsonl
 ```
 
 ```
-읽음: 적재 대상 114개 / 제외 0개 / 파일 안 중복 0개
-  출처: ['aihub']  학년: {'e3': 16, 'e5': 16, 'm1': 48, 'h1': 34}  난이도: {'low': 40, 'mid': 56, 'high': 18}
+읽음: 적재 대상 113개 / 제외 0개 / 파일 안 중복 0개
+  출처: ['aihub']  학년: {'e3': 16, 'e5': 16, 'm1': 47, 'h1': 34}  난이도: {'low': 40, 'mid': 55, 'high': 18}
 [dry-run] 네트워크를 사용하지 않았습니다. 이상이 없으면 --dry-run 을 빼고 실행하세요.
 ```
 
@@ -158,7 +158,7 @@ Space → **Settings → Restart**(08-6). Logs 에 `Uvicorn running` 이 다시 
 ## 실습
 
 1. 2절을 따라 한 뒤 `aihub_A_fixed.jsonl` 에서 `EX_중등_1_000029` 를 찾아 `solution_md` 와 `source_meta.fix` 를 확인하세요.
-2. `my_overrides.jsonl` 에 다른 문항 하나를 `"exclude"` 로 더하고 21 을 다시 돌려, 줄 수(114 → 113)와 `aihub_excluded.jsonl` 을 확인하세요. 실제 DB 였다면 다음에 무엇을 해야 하는지(07) 말해 보세요.
+2. `my_overrides.jsonl` 에 다른 문항 하나를 `"exclude"` 로 더하고 21 을 다시 돌려, 줄 수(113 → 112)와 `aihub_excluded.jsonl` 을 확인하세요. 실제 DB 였다면 다음에 무엇을 해야 하는지(07) 말해 보세요.
 3. 06 을 `--refresh` 만, `--refresh --with-solution` 으로 각각 `--dry-run` 해 보고, 화면 출력이 같은 까닭을 생각해 보세요. (`--dry-run` 은 형식과 개수만 확인합니다. 어떤 열을 보낼지는 실제 실행 때 정해집니다.)
 
 ## 1권에서 더 보기

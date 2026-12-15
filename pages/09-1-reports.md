@@ -128,7 +128,7 @@ python tools\review\report_lookup.py data\review\reports.csv --files practice_da
 -> …\data\review\report_bundle_20261210.json
 ```
 
-`report_bundle_날짜.md` 에는 문항마다 지문·보기·정답·해설과 **고치는 방법**이 들어 있습니다.
+파일 이름의 날짜는 실행한 날입니다. `report_bundle_날짜.md` 에는 문항마다 지문·보기·정답·해설과 **고치는 방법**이 들어 있습니다.
 
 ```
 ## 1. EX_중등_1_000001

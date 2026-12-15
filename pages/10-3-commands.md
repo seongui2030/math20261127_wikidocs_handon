@@ -9,9 +9,10 @@
 | `python -m venv .venv` | 저장소 | 이 실습 전용 가상환경 만들기 | 01-3 |
 | `.\.venv\Scripts\Activate.ps1` | 저장소 | 가상환경 켜기 (줄 앞에 `(.venv)`) | 01-3 |
 | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` | PowerShell | 위 명령이 "스크립트를 실행할 수 없음"으로 막힐 때 | 01-3 |
+| `python -m pip install --upgrade pip` | 저장소(가상환경 켠 뒤) | pip 를 최신으로(옛 pip 는 한글 주석에서 cp949 오류) | 01-3 |
 | `pip install -r requirements.txt` | 저장소 | 앱 패키지 설치 | 01-3 |
 | `pip install pillow pdfplumber` | 저장소 | 그림·PDF 도구 설치 | 01-3 |
-| `python -m unittest discover -s tests` | 저장소 | 자체 테스트 (마지막 줄 `Ran 424 tests … OK`) | 01-3 |
+| `python -m unittest discover -s tests` | 저장소 | 자체 테스트 (마지막 줄 `Ran 490 tests … OK`) | 01-3 |
 | `git init` / `git add .` / `git commit -m "실습 시작"` | 저장소 | 내 저장소로 만들기 | 01-4 |
 | `git branch -M main` | 저장소 | 기본 가지 이름을 main 으로 | 01-4 |
 | `git remote add origin https://github.com/〈아이디〉/math-ai-tutor-2022.git` | 저장소 | GitHub 저장소 연결 | 01-4 |
@@ -77,7 +78,7 @@
 |---|---|---|---|
 | `python tools\review\report_lookup.py 〈신고 CSV〉` | 저장소 | 신고 문항을 내 PC 의 적재 파일에서 찾아 한 문서로 묶기 (DB 접속 안 함) | 09-1 |
 | `python tools\review\report_lookup.py data\review\reports.csv --files practice_data\norm\aihub_A.jsonl` | 저장소 | 예시 데이터로 연습 (`신고 문항 1개 · 찾음 1개`) | 09-1 |
-| `python scripts\21_aihub_fix.py --src practice_data\norm\aihub_A.jsonl --out practice_data\norm\aihub_A_fixed.jsonl --ov practice_data\my_overrides.jsonl` | 저장소 | 손 보정 파일을 넣어 다시 보정 (`ov_solution_md: 1`) | 09-2 |
+| `python scripts\21_aihub_fix.py --src practice_data\norm\aihub_A.jsonl --out practice_data\norm\aihub_A_fixed.jsonl --ov practice_data\my_overrides.jsonl` | 저장소 | 손 보정 파일을 넣어 다시 보정 (`ov_solution_md: 2`, 113행) | 09-2 |
 | `python scripts\06_load_supabase.py --file 〈파일〉 --refresh --with-solution --dry-run` | 저장소 (운영용 창) | 갱신 전 형식·개수 확인 | 09-2 |
 | `python scripts\06_load_supabase.py --file 〈파일〉 --refresh` | 저장소 (운영용 창) | 고친 문항 내용만 갱신 (검수·게시 상태와 해설은 유지) | 09-2 |
 | `python scripts\06_load_supabase.py --file 〈파일〉 --refresh --with-solution` | 저장소 (운영용 창) | 내용 + 해설까지 갱신 | 09-2 |
@@ -91,7 +92,7 @@
 | `python -m unittest tests.test_admin_year` | 저장소 | 학년도 전환 시험 (24개) | 09-3 |
 | `python -m unittest tests.test_school_calendar tests.test_network` | 저장소 | 학사 일정·와이파이 제한 시험 (23 + 25개) | 09-4·09-5 |
 
-학사 일정 올리기(09-4), 교사 외부 접속 허락(09-5), 신고 처리(09-1), 학년도 전환(09-3)은 명령 없이 **관리자 화면**에서 합니다. SQL 001~010 은 Supabase 의 SQL Editor 에 붙여 넣어 실행합니다(08-1).
+학사 일정 올리기(09-4), 교사 외부 접속 허락(09-5), 신고 처리(09-1), 학년도 전환(09-3)은 명령 없이 **관리자 화면**에서 합니다. SQL 001~011 은 Supabase 의 SQL Editor 에 붙여 넣어 실행합니다(08-1).
 
 ## 7. 환경변수 다루기 (01-5)
 

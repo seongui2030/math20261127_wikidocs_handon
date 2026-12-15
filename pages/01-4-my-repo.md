@@ -46,11 +46,11 @@ warning: in the working copy of '.env.example', LF will be replaced by CRLF the 
 warning: in the working copy of 'AGENTS.md', LF will be replaced by CRLF the next time Git touches it
 …
 [main (root-commit) 8ea2a55] 실습 시작
- 98 files changed, …
+ 110 files changed, …
 ```
 
 - `LF will be replaced by CRLF` 경고는 Windows 와 다른 운영체제의 줄바꿈 표기 차이를 git 이 알아서 맞춘다는 안내입니다. **무시해도 됩니다.**
-- 압축파일에는 파일이 156개 있었는데 **올라가는 것은 98개**입니다. 나머지는 `.gitignore` 가 막았습니다(아래 설명).
+- 압축파일에는 파일이 170개 있었는데 **올라가는 것은 112개**입니다. 나머지는 `.gitignore` 가 막았습니다(아래 설명).
 - 커밋 번호(`8ea2a55`)는 사람마다 다릅니다.
 
 push 가 끝나면 브라우저에서 `https://github.com/〈아이디〉/math-ai-tutor-2022` 를 열어 파일이 보이는지 확인합니다.
@@ -127,7 +127,7 @@ git push
 
 ## 직접 해 보기
 
-1. `PROJECT_STATUS.md` 의 "1. 지금 상태"에 테스트 결과(`Ran 424 tests … OK`)와 오늘 날짜를 적고, 위의 세 줄로 올려 봅니다.
+1. `PROJECT_STATUS.md` 의 "1. 지금 상태"에 테스트 결과(`Ran 490 tests … OK`)와 오늘 날짜를 적고, 위의 세 줄로 올려 봅니다.
 2. GitHub 저장소 화면에서 `practice_data` 폴더가 **없는** 것을 확인합니다.
 3. 집 PC 에서 이어 하려면:
 
@@ -136,6 +136,7 @@ git clone https://github.com/〈아이디〉/math-ai-tutor-2022.git
 cd math-ai-tutor-2022
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip   # 옛 pip 는 한글 주석 때문에 설치가 멈춤 (01-3)
 pip install -r requirements.txt
 pip install pillow pdfplumber
 python scripts\make_demo_school.py        # practice_data 다시 만들기

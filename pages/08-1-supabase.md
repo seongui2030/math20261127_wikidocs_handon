@@ -1,9 +1,9 @@
-Supabase 는 PostgreSQL 데이터베이스에 로그인·파일 저장소·웹 API 를 붙여 주는 서비스입니다. 무료 요금제로 한 학교를 충분히 운영할 수 있습니다. 이 쪽에서는 프로젝트를 만들고, 앱이 쓰는 표를 SQL 10개로 만듭니다.
+Supabase 는 PostgreSQL 데이터베이스에 로그인·파일 저장소·웹 API 를 붙여 주는 서비스입니다. 무료 요금제로 한 학교를 충분히 운영할 수 있습니다. 이 쪽에서는 프로젝트를 만들고, 앱이 쓰는 표를 SQL 11개로 만듭니다.
 
 ## 이 장에서 배울 것
 
 - 프로젝트 만들기와 키 3개(주소·publishable·secret)
-- SQL 001~010 을 순서대로 실행하기
+- SQL 001~011 을 순서대로 실행하기
 - 표가 제대로 생겼는지 확인하기
 - 학생 정보를 보호하는 방법(RLS, service_role)
 
@@ -29,12 +29,12 @@ Supabase 는 PostgreSQL 데이터베이스에 로그인·파일 저장소·웹 A
 
 secret 키는 DB 의 모든 표를 읽고 쓸 수 있는 열쇠입니다. 학생 명단과 풀이 기록이 다 열리므로 화면 공유나 스크린숏에도 나오지 않게 합니다. 잘못 노출되면 같은 화면에서 키를 새로 만들고 앞의 키를 지웁니다.
 
-## 2. SQL 001~010 실행
+## 2. SQL 001~011 실행
 
-Supabase 왼쪽 메뉴 **SQL Editor** → **New query** 에 `db\` 폴더의 파일 내용을 통째로 붙여 넣고 **Run** 합니다. **번호 순서대로 10개 모두** 실행합니다.
+Supabase 왼쪽 메뉴 **SQL Editor** → **New query** 에 `db\` 폴더의 파일 내용을 통째로 붙여 넣고 **Run** 합니다. **번호 순서대로 11개 모두** 실행합니다.
 
 ```powershell
-Get-ChildItem db\*.sql | Select-Object Name, @{n='줄';e={(Get-Content $_.FullName).Count}}
+Get-ChildItem db\*.sql | Select-Object Name, @{n='줄';e={(Get-Content $_.FullName -Encoding utf8).Count}}
 ```
 
 | 파일 | 줄 | 만드는 것 |
@@ -45,14 +45,17 @@ Get-ChildItem db\*.sql | Select-Object Name, @{n='줄';e={(Get-Content $_.FullNa
 | `004_records.sql` | 39 | 풀이 기록(`answer_log`) |
 | `005_ebsi_search.sql` | 77 | 추가 열(그림 여러 장 `figure_paths` 등)과 글자 검색. **그림 문항 적재에 필요** |
 | `006_ebsi_embedding.sql` | 73 | 벡터 검색 준비(pgvector) |
-| `007_mentoring.sql` | 45 | 멘토 신청·학급 멘토 연결 스위치·배웠어요 기록 |
-| `008_question_reports.sql` | 44 | 문항 오류 신고·임시 숨김 |
-| `009_year_rollover.sql` | 125 | 학교 설정·학년도 전환(익명 통계·파기) |
+| `007_mentoring.sql` | 46 | 멘토 신청·학급 멘토 연결 스위치·배웠어요 기록 |
+| `008_question_reports.sql` | 46 | 문항 오류 신고·임시 숨김 |
+| `009_year_rollover.sql` | 127 | 학교 설정·학년도 전환(익명 통계·파기) |
 | `010_calendar_network.sql` | 30 | 학사 일정 구분(시험·방학·휴일·행사), 교사 외부 접속 허락 |
+| `011_calendar_info.sql` | 16 | 학사 일정에 '표시만'(`info`) 구분 추가. 나이스 학사일정 불러오기(10-9)에 필요 |
 
+- `-Encoding utf8` 을 빼면 윈도 PowerShell 5.1 이 파일을 CP949 로 읽어 한글이 많은 007~010 의 줄 수가 1~2줄씩 적게 나옵니다. 파일이 잘못된 것은 아닙니다.
 - 모든 파일은 **여러 번 실행해도 안전**하게 만들어져 있습니다(`create table if not exists`, `create or replace function`). 중간에 오류가 나면 메시지를 복사해 두고, 앞 번호를 실행했는지부터 확인합니다.
 - 007·008 을 빼먹어도 앱은 돌아갑니다. 다만 멘토 기능과 신고 버튼이 보이지 않습니다. 3장 협동학습과 9장 운영을 쓰려면 꼭 실행합니다.
 - 010 을 빼먹으면 관리자 화면 '📅 학사 일정' 과 '🏫 접속 제한' 이 "010 SQL 을 실행해 주세요" 라고 알려 줍니다. 풀이·통계는 그대로 돌아갑니다.
+- 011 을 빼먹으면 나이스에서 불러온 '표시만' 일정(수업하는 날의 행사)을 저장할 때 "저장하지 못했어요" 가 나옵니다. 010 다음에 실행합니다.
 - 002 는 `configs/curriculum_units.yaml` 에서 자동으로 만든 파일입니다. 직접 고치지 않습니다(1권 06-3).
 
 ### 002 의 끝: 스스로 점검하는 SQL
@@ -64,6 +67,9 @@ Get-ChildItem db\*.sql | Select-Object Name, @{n='줄';e={(Get-Content $_.FullNa
 do $$ begin
   if (select count(*) from units) <> 125 then
     raise exception 'units 개수가 125개가 아닙니다';
+  end if;
+  if (select count(*) from units where level = 'high') <> 42 then
+    raise exception '고등 단원이 42개가 아닙니다';
   end if;
   if (select count(*) from units where level = 'middle') <> 35 then
     raise exception '중학교 단원이 35개가 아닙니다';
@@ -153,5 +159,5 @@ select count(*) from allowed_users;  -- 0 (명단은 08-2 에서 넣음)
 
 ## 1권에서 더 보기
 
-- 1권 12-1 Supabase SQL 001~011 실행하기 (011 은 실습 압축파일 뒤에 생긴 나이스 학사일정용)
+- 1권 12-1 Supabase SQL 001~011 실행하기
 - 1권 06-3 단원 시드 SQL 만들기: gen_seed_units.py

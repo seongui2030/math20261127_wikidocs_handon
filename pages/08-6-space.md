@@ -122,6 +122,7 @@ git branch -D hf-deploy | Out-Null
 - `--orphan` 으로 기록 없는 새 가지를 만들어 **지금 상태 한 장**만 보냅니다. Space 는 바이너리 파일(그림·zip)을 일반 git 으로 받지 않으므로, 그림 파일은 빼고 보냅니다. 앱 그림은 Storage 에서 읽으니 문제없습니다.
 - `space` 원격에만 `--force` 로 보냅니다. **GitHub(`origin`)는 건드리지 않습니다.**
 - 끝나면 `main` 으로 돌아오고 임시 가지를 지웁니다.
+- 내 저장소의 `README.md` 가 Space 의 README 가 됩니다. 맨 위 `---` 사이의 몇 줄(`sdk: docker`, `app_port: 7860` 등)은 Space 가 앱을 어떻게 띄울지 읽는 **설정**이므로 지우지 않습니다(1권 12-4). 실습 압축파일 12-15 판의 README 에는 이 머리말이 들어 있습니다.
 
 `git push` 는 GitHub 에, `deploy_hf.ps1` 은 Space 에 보냅니다. **GitHub 에 push 해도 앱은 바뀌지 않습니다.**
 

@@ -14,8 +14,9 @@ Expand-Archive "$env:USERPROFILE\Downloads\math-ai-tutor-2022.zip" -DestinationP
 cd D:\연수\math-ai-tutor-2022
 python -m venv .venv                                       # 이 실습 전용 패키지 상자 (01-3)
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip   # 옛 pip 는 한글 주석 때문에 설치가 멈춤 (01-3)
 pip install -r requirements.txt
-python -m unittest discover -s tests                       # 마지막 줄: Ran 424 tests ... OK
+python -m unittest discover -s tests                       # 마지막 줄: Ran 490 tests ... OK
 powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
 ```
 
@@ -98,7 +99,7 @@ try {
 - **운영 Supabase 변수를 이 창에서만 뺍니다.** 체험 모드는 운영 키가 있는 창에서는 켜지지 않게 막혀 있습니다(02-5 안전장치). Windows 설정이나 다른 창에는 영향이 없습니다.
 - **`DEMO=on` 한 줄로 같은 앱이 체험 모드가 됩니다.** 실행하는 것은 운영 서버와 똑같은 `python -m app.server` 입니다. 그래서 체험 화면이 곧 실제 학생·교사가 보는 화면입니다.
 - **`try … finally`** 는 `Ctrl+C` 로 끝내도 `DEMO` 표시를 지워, 같은 창에서 다른 작업을 할 때 헷갈리지 않게 합니다.
-- **`-Port`** 로 포트를 바꿀 수 있습니다. 7860 을 다른 프로그램이 쓰고 있으면 `scripts\demo.ps1 -Port 7861` 로 실행하고 http://localhost:7861 을 엽니다.
+- **`-Port`** 로 포트를 바꿀 수 있습니다. 7860 을 다른 프로그램이 쓰고 있으면 `scripts\demo.ps1 -Port 7861` 로 실행하고 http://localhost:7861 을 엽니다. 이때 터미널 둘째 줄 `[체험 모드] … http://localhost:7860/login` 은 포트를 바꿔도 7860 으로 나옵니다(안내 문구만 그렇고 서버는 7861 에서 동작). 첫 줄 `체험 모드: http://localhost:7861` 의 주소를 엽니다.
 
 ### 이름을 누르면: 체험 로그인
 

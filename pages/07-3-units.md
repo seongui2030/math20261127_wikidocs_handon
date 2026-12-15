@@ -249,6 +249,7 @@ python pick_units.py --units $U --out-dir data\aihub_m\load_m1 data\aihub_m\aihu
 
 ```
 남김 753 / 뺌 250 -> data\aihub_m\aihub_B_m1.jsonl
+…   (22 의 보정·제외, 빠진 사유, 단원별 그림 문항 수 줄은 07-2 5절과 같은 모양이라 줄임)
 저장: data\aihub_m\load_m1\aihub_A_fixed.jsonl  (1774문항)
 저장: data\aihub_m\load_m1\aihub_B_m1.jsonl  (753문항)
 M01: 하 99 중 17 상 2  합 118

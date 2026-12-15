@@ -156,6 +156,12 @@ python -m app.server
 Remove-Item Env:SUPABASE_URL, Env:DEMO
 ```
 
+괄호 안에는 실제로 들어 있는 변수만 나옵니다. 위처럼 하나만 넣었으면 서버가 켜지지 않고 이렇게 끝납니다.
+
+```
+[중단] 운영 설정(SUPABASE_URL)이 있는 서버에서는 체험 모드(DEMO=on)를 켤 수 없습니다. 운영 서버라면 DEMO 변수를 지우세요. 체험용이라면 Supabase 변수가 없는 PowerShell 창이나 별도 Space 에서 실행하세요.
+```
+
 2. `tests\test_demo.py` 를 열어 `DemoDBTest` 의 테스트 이름들을 읽어 봅니다. 가짜 DB 가 지켜야 할 규칙이 한 줄씩 적혀 있습니다.
 
 ```powershell

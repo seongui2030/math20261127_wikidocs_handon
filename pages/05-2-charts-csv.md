@@ -95,17 +95,18 @@ def line_chart(title: str, months: list[str], series: dict[str, list], percent: 
 `learning_stats.csv` 를 메모장으로 열면 이렇게 보입니다.
 
 ```
-학년,반,월,멘토연결,학생수,참여학생,참여율,푼문제,정답률,목표달성률,멘토링
-1,1-1,2026-09,켜짐,25,24,0.9600,1196,0.5410,0.4541,53
-1,1-1,2026-10,켜짐,25,25,1.0000,1391,0.5334,0.4842,61
-1,1-1,2026-11,켜짐,25,25,1.0000,1319,0.6005,0.4324,63
-1,1-1,2026-12,켜짐,25,21,0.8400,329,0.6960,0.3150,12
+학년,반,월,멘토연결,학생수,참여학생,참여율,푼문제,정답률,목표달성률,멘토링,앱사용일
+1,1-1,2026-09,켜짐,25,24,0.9600,1196,0.5410,0.4541,53,17
+1,1-1,2026-10,켜짐,25,25,1.0000,1391,0.5334,0.4842,61,19
+1,1-1,2026-11,켜짐,25,25,1.0000,1319,0.6005,0.4324,63,21
+1,1-1,2026-12,켜짐,25,21,0.8400,329,0.6960,0.3150,12,8
 ...
-1,1-3,2026-09,꺼짐,25,25,1.0000,1407,0.5316,0.5106,0
+1,1-3,2026-09,꺼짐,25,25,1.0000,1407,0.5316,0.5106,0,17
 ```
 
 - 비율은 **0~1 사이 소수 4자리**로 저장합니다(0.4541 = 45.41%). 화면의 반올림 값(45%)보다 정확해서 다시 계산하기 좋습니다.
 - **멘토연결** 열은 내려받는 순간의 스위치 상태입니다(05-5에서 이 점의 한계를 다룹니다).
+- **앱사용일** 열은 그 달의 '앱을 쓰는 날'(평일에서 학사 일정의 시험·방학·휴일을 뺀 날, 9-4) 수입니다. 목표 달성률의 분모가 `학생수 × 앱사용일` 이라, 이 열이 있으면 엑셀에서 목표 달성률을 바로 검산할 수 있습니다(05-1 의 25 × 17 = 425).
 - 학년을 골라 **보기**를 누른 뒤 내려받으면 그 학년만 들어갑니다(`/admin/stats.csv?grade=1`).
 
 ### 핵심 코드: CSV 만들기 (app/dashboards.py)
@@ -113,14 +114,14 @@ def line_chart(title: str, months: list[str], series: dict[str, list], percent: 
 ```python
     def admin_stats_csv(request: Request):
         ...
-        table, _, _, _, classes, on = stats_data(user, request.query_params.get("grade") or None)
+        table, _, _, _, classes, on, _cal = stats_data(user, request.query_params.get("grade") or None)
         buf = io.StringIO()
         w = csv.writer(buf)
-        w.writerow(["학년", "반", "월", "멘토연결", "학생수", "참여학생", "참여율", "푼문제", "정답률", "목표달성률", "멘토링"])
+        w.writerow(["학년", "반", "월", "멘토연결", "학생수", "참여학생", "참여율", "푼문제", "정답률", "목표달성률", "멘토링", "앱사용일"])
         r4 = lambda v: "" if v is None else f"{v:.4f}"
         for r in table:
             w.writerow([r["grade"], r["class_id"], r["month"], "켜짐" if r["class_id"] in on else "꺼짐", r["students"], r["active"],
-                        r4(r["participation"]), r["answers"], r4(r["accuracy"]), r4(r["goal_rate"]), r["mentoring"]])
+                        r4(r["participation"]), r["answers"], r4(r["accuracy"]), r4(r["goal_rate"]), r["mentoring"], r["school_days"]])
         return Response("﻿" + buf.getvalue(), media_type="text/csv; charset=utf-8",
                         headers={"Content-Disposition": 'attachment; filename="learning_stats.csv"'})
 ```

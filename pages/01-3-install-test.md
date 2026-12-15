@@ -36,9 +36,19 @@ VS Code 에서는 `Ctrl+Shift+P` → **Python: Select Interpreter** → `.venv` 
 ### 2단계. 패키지 설치
 
 ```powershell
+python -m pip install --upgrade pip   # 옛 pip 는 한글 주석 때문에 설치가 멈춤 (아래 설명)
 pip install -r requirements.txt
 pip install pillow pdfplumber
 ```
+
+첫 줄은 pip 자신을 최신으로 바꿉니다. 이 줄이 없으면 Python 3.12.1 에 딸려 오는 pip 23.2.1 이 한국어 Windows 에서 다음 오류를 내고 **아무것도 설치하지 않습니다**.
+
+```text
+UnicodeDecodeError: 'cp949' codec can't decode byte 0xec in position 2: illegal multibyte sequence
+decoding with 'cp949' codec failed
+```
+
+`requirements.txt` 첫 줄의 한글 주석이 UTF-8 로 저장되어 있는데, 옛 pip 는 이 파일을 Windows 기본 인코딩(cp949)으로 읽기 때문입니다. 새 pip(26.3.1 에서 확인)는 같은 파일을 문제없이 읽습니다. 이 오류를 보고도 그대로 넘어가면 3단계 테스트가 `Ran 152 tests … FAILED (failures=1, errors=20)` 처럼 끝납니다. 이때는 위 세 줄을 다시 실행하세요.
 
 ### 3단계. 자체 테스트
 
@@ -57,7 +67,7 @@ Successfully installed PyYAML-6.0.4 brotli-1.2.1 fastapi-0.165.0 gradio-6.32.0 g
 테스트는 10~20초 걸립니다. 마지막 두 줄:
 
 ```
-Ran 424 tests in 13.098s
+Ran 490 tests in 12.098s
 
 OK
 ```
@@ -130,7 +140,7 @@ sympy==1.14.0
 ## 핵심 설명
 
 - **테스트는 "이렇게 동작해야 한다"를 코드로 적은 약속**입니다. 정답이 ③ 인 객관식에 학생이 `3`, `③`, ` 3 `(앞뒤 공백) 중 무엇을 내도 정답이고, `2` 나 빈칸은 오답이어야 한다는 약속입니다. 주관식 정답이 $\frac{1}{2}$ 이면 `1/2`, `0.5`, `x=1/2`, 전각 숫자 `２/４` 까지 정답으로 봅니다.
-- 이 앱은 **기능을 고칠 때 테스트를 먼저 쓰는 규칙**(저장소의 `AGENTS.md`)을 따랐습니다. 그래서 424개 테스트가 앱의 거의 모든 동작을 지킵니다. 여러분이 나중에 코드를 고친 뒤 이 명령을 다시 돌리면, 무엇을 망가뜨렸는지 바로 알 수 있습니다.
+- 이 앱은 **기능을 고칠 때 테스트를 먼저 쓰는 규칙**(저장소의 `AGENTS.md`)을 따랐습니다. 그래서 490개 테스트가 앱의 거의 모든 동작을 지킵니다. 여러분이 나중에 코드를 고친 뒤 이 명령을 다시 돌리면, 무엇을 망가뜨렸는지 바로 알 수 있습니다.
 - 테스트는 **인터넷·DB·계정 없이** 돕니다. 진짜 Supabase 대신 가짜 저장소를 쓰기 때문입니다. 그래서 연수장 와이파이가 약해도 결과가 같습니다.
 
 ### PowerShell 에서 한글이 깨질 때

@@ -185,7 +185,27 @@ def strat_perm_p(rows, iters=5000, seed=2026):
     return (hit + 1) / (iters + 1)
 ```
 
-가상의 예로 실행해 봅니다. 5등급 × (앱 6명 + 대기 6명) = 60명이고, 사후-사전 향상 점수를 만들 때 **앱 집단에 +4점을 일부러 넣었습니다**(등급이 낮을수록 원래 더 오르게, 학생마다 흩어짐 8점).
+가상의 예로 실행해 봅니다. 5등급 × (앱 6명 + 대기 6명) = 60명이고, 사후-사전 향상 점수를 만들 때 **앱 집단에 +4점을 일부러 넣었습니다**(등급 번호가 작을수록 원래 조금 더 오르게, 학생마다 흩어짐 8점).
+
+위 함수 아래에 다음을 이어 붙여 프로젝트 폴더에 `strat_perm.py` 로 저장하고, 그 폴더에서 `python strat_perm.py` 로 실행합니다(`app.stats` 를 가져오므로).
+
+```python
+# 가상의 예: 5등급 x (앱 6명, 대기 6명) = 60명, 사후-사전 점수 향상
+rnd = random.Random(7)
+rows = []
+for s in range(1, 6):
+    for grp, bonus in (("앱", 4.0), ("대기", 0.0)):
+        for _ in range(6):
+            rows.append((s, grp, round(rnd.gauss(3.0 + bonus - (s - 3) * 1.5, 8.0), 1)))
+a = [g for _, grp, g in rows if grp == "앱"]
+b = [g for _, grp, g in rows if grp == "대기"]
+print(f"앱 {len(a)}명 평균 {statistics.mean(a):+.1f}점, 대기 {len(b)}명 평균 {statistics.mean(b):+.1f}점")
+print(f"차이 {statistics.mean(a) - statistics.mean(b):+.1f}점  d = {cohen_d(a, b):.2f}")
+print(f"등급 안에서 섞기 p = {strat_perm_p(rows):.3f}   (전체 섞기 p = {permutation_p(a, b):.3f})")
+```
+
+- `rnd.gauss(평균, 8.0)` 의 평균은 기본 +3점, 앱 집단이면 +4점, 등급 `s` 가 1등급 쪽(작은 수)일수록 1.5점씩 더 큽니다. 씨앗 7 을 바꾸면 다른 60명이 나옵니다. 몇 번 바꿔 보면 같은 +4점 효과라도 p 가 0.05 아래로 내려가는 때와 아닌 때가 섞여 나옵니다.
+
 
 ```
 앱 30명 평균 +6.1점, 대기 30명 평균 +3.4점

@@ -84,7 +84,8 @@ meal-card-tdd/
 ├─ 2_green/             [초록] 완성 코드 + preview.py + samples/lunch_sample.json
 ├─ 3_practice/          연습: 새 요구 2개의 테스트가 먼저 있음
 ├─ 3_practice_solution/ 연습 풀이 예
-└─ 4_app_integration/   실제 앱 화면에 붙이기
+├─ 4_app_integration/   실제 앱 화면에 붙이기
+└─ 5_schedule_task/     수행평가 과제: 나이스 학사일정 분류 (10-9)
 ```
 
 ## 1단계. 🔴 빨강 보기
@@ -94,7 +95,7 @@ Set-Location D:\실습\meal-card-tdd\1_red
 python -m unittest
 ```
 
-실제 출력(앞부분과 끝부분)입니다.
+실제 출력(앞부분과 끝부분)입니다. 파이썬 3.11 이상에서는 `Traceback` 의 코드 줄 아래에 틀린 곳을 가리키는 `^^^^` 줄이 더 붙습니다.
 
 ```
 EEEEEEEEEEEEEEEE
@@ -365,7 +366,9 @@ VS Code 에서 도우미 창을 열고, 아래 순서대로 **한 번에 하나�
 
 ## 6단계. (선택) 진짜 앱에 붙이기
 
-실습 압축파일 `math-ai-tutor-2022`(이 책 01장)가 있다면, 학생·교사·관리자 화면에 카드를 실제로 붙일 수 있습니다. 자세한 순서는 `4_app_integration/README.md` 에 있고, 흐름은 같습니다.
+> **압축파일 판을 먼저 확인합니다.** 2026-12-14 판(테스트 473개)과 그 뒤의 판(12-15 판 490개)에는 압축파일에 점심 카드가 **이미 들어 있습니다**(`app/meal.py`, `tests/test_meal.py`). 이 판에서는 아래 `Copy-Item` 을 하지 마세요. 키트의 `meal.py` 가 압축파일의 더 새 `meal.py` 를 덮어씁니다. 체험 모드로 카드를 확인하는 마지막 명령만 실행하고, 7단계는 ③ 커밋 없이 ④ 배포와 7-2 만 합니다. 아래 순서는 점심 카드가 없는 예전 판(테스트 424개)을 위한 것입니다.
+
+실습 압축파일 `math-ai-tutor-2022`(이 책 01장)가 예전 판이라면, 학생·교사·관리자 화면에 카드를 실제로 붙일 수 있습니다. 자세한 순서는 `4_app_integration/README.md` 에 있고, 흐름은 같습니다.
 
 ```powershell
 $app = "D:\연수\math-ai-tutor-2022"
@@ -397,8 +400,6 @@ powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
 ```
 
 ![체험 모드 학생 화면의 점심 카드 (예시 응답)](../assets/10-8-demo-me.png)
-
-> 압축파일 안에 이미 `app/meal.py` 가 있다면(새 판) 이 기능이 들어 있는 것입니다. 그때는 1~5단계로 연습하고 6단계는 읽기만 합니다.
 
 ## 7단계. (선생님) 우리 학교 운영 앱에 배포하기
 
@@ -432,7 +433,7 @@ powershell -ExecutionPolicy Bypass -File scripts\deploy_hf.ps1
 ④가 끝나면 `Done. Watch the build in the Space > Logs tab.` 이 나옵니다. `There are uncommitted changes` 가 나오면 ③이 빠진 것이니, 그 아래 나온 파일을 확인하고 다시 커밋합니다.
 
 - `git add .` 대신 **파일 이름을 하나씩** 적습니다. 실습하다 생긴 `preview.html` 같은 파일이나 비밀 값 파일이 함께 올라가는 것을 막기 위해서입니다.
-- 테스트 수(443)는 01-3 의 424 에 이 실습의 19개를 더한 수입니다. 압축파일 판에 따라 다를 수 있으니 **`OK` 인지**를 먼저 봅니다.
+- 테스트 수(443)는 예전 판의 424 에 이 실습의 19개를 더한 수입니다. 점심 카드가 이미 들어 있는 새 판(473개)이라면 ②에서 바뀐 파일이 없고 ③은 건너뜁니다. 어느 판이든 **`OK` 인지**를 먼저 봅니다.
 
 ### 7-2. Space 설정 (브라우저)
 

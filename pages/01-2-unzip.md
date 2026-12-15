@@ -16,8 +16,9 @@ Expand-Archive "$env:USERPROFILE\Downloads\math-ai-tutor-2022.zip" -DestinationP
 cd D:\연수\math-ai-tutor-2022
 python -m venv .venv                                       # 이 실습 전용 패키지 상자 (01-3)
 .\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip   # 옛 pip 는 한글 주석 때문에 설치가 멈춤 (01-3)
 pip install -r requirements.txt
-python -m unittest discover -s tests                       # 마지막 줄: Ran 424 tests ... OK
+python -m unittest discover -s tests                       # 마지막 줄: Ran 490 tests ... OK
 powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
 ```
 
@@ -76,7 +77,7 @@ d----- tools
 | `app\` | 앱 코드: 서버·풀이 화면·채점 엔진·대시보드·통계·체험 모드 | 2~5장 |
 | `scripts\` | 데이터 처리(04·21·22·06…), 예시 데이터·가상 학교 생성, `demo.ps1` | 2·6장 |
 | `practice_data\` | 예시 데이터, 정규화 결과, 그림, 가상 학교 | 2·6장 |
-| `db\` | Supabase SQL 001~010 | 8장 |
+| `db\` | Supabase SQL 001~011 | 8장 |
 | `configs\` | 영역·단원, 성취기준 → 단원 대응표 | 6·7장 |
 | `tests\` | 자체 테스트 | 01-3 |
 | `docs\` | 각자 Supabase·구글 설정 따라 하기 | 8장 |

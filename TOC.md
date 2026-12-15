@@ -39,7 +39,7 @@
   - [07-2. --root 만 바꿔 같은 명령으로](pages/07-2-same-commands.md)
   - [07-3. 우리 학교에 필요한 단원 고르기](pages/07-3-units.md)
 - [08. 내 학교에 배포하기](pages/08-deploy.md)
-  - [08-1. Supabase 프로젝트와 SQL 001~010](pages/08-1-supabase.md)
+  - [08-1. Supabase 프로젝트와 SQL 001~011](pages/08-1-supabase.md)
   - [08-2. 허용 명단 올리기](pages/08-2-roster.md)
   - [08-3. 구글 로그인 연결](pages/08-3-google.md)
   - [08-4. 내 PC 에서 로그인 시험](pages/08-4-local-login.md)
