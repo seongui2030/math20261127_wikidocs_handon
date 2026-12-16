@@ -26,7 +26,8 @@ def store() -> Store:
 
 ```
 운영:   화면 ─▶ Store ─(http_json: 인터넷)─▶ Supabase (진짜 DB)
-체험:   화면 ─▶ Store ─(DemoDB: 메모리)───▶ 가상 학교 (practice_data\demo_school\db.json)
+체험:   화면 ─▶ Store ─(DemoDB: 메모리)───▶ 가상 학교
+        (가상 학교 파일: practice_data\demo_school\db.json)
 ```
 
 화면 코드(`main.py`, `dashboards.py`)와 `Store` 는 **한 줄도 다르지 않습니다.** 그래서 체험 화면이 곧 운영 화면입니다.

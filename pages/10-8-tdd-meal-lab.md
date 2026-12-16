@@ -53,9 +53,10 @@ self.assertEqual(M.parse_dish("떡국m (1.5.6.13.16)"), {"name": "떡국", "alle
 AI 코딩 도우미에게 말로 요구하면 도우미가 코드를 쓰고 실행합니다. 그래도 **무엇을 만들지 정하고, 결과가 맞는지 판단하는 것은 사람**입니다. 이 실습에서는 그 판단을 **테스트**로 합니다. 도우미가 "다 됐어요" 라고 해도, 우리는 `OK` 를 눈으로 보고서야 믿습니다.
 
 ```
- ① 요구사항을 말한다 → ② 도우미가 계획·질문 → ③ 사람이 결정·승인
- → ④ 테스트 먼저 → ⑤ [빨강] 실패 확인 → ⑥ 코드 → ⑦ [초록] 통과 → ⑧ 전체 테스트(회귀)
- → ⑨ 다듬기·기록 → ⑩ 사람이 확인하고 반영
+ (1) 요구사항을 말한다 → (2) 도우미가 계획·질문 → (3) 사람이 결정·승인
+ → (4) 테스트 먼저 → (5) [빨강] 실패 확인 → (6) 코드 → (7) [초록] 통과
+ → (8) 전체 테스트(회귀)
+ → (9) 다듬기·기록 → (10) 사람이 확인하고 반영
 ```
 
 > 흔한 오해: "테스트 → 통과 → 코드 수정" 이 아닙니다. **테스트 → 실패 확인 → 코드 → 통과** 입니다.
@@ -412,21 +413,21 @@ powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
 ```powershell
 Set-Location D:\연수\math-ai-tutor-2022
 
-# ① 마지막 확인: 전체 테스트 (끝에 "Ran 443 tests … OK" 가 나와야 함)
+# (1) 마지막 확인: 전체 테스트 (끝에 "Ran 443 tests … OK" 가 나와야 함)
 python -m unittest discover -s tests
 
-# ② 바뀐 파일 확인 (아래 4개만 나와야 함)
+# (2) 바뀐 파일 확인 (아래 4개만 나와야 함)
 git status --short
 #  M app/dashboards.py
 # ?? app/meal.py
 # ?? tests/test_meal.py
 # ?? tests/test_meal_card.py
 
-# ③ 커밋
+# (3) 커밋
 git add app/meal.py app/dashboards.py tests/test_meal.py tests/test_meal_card.py
 git commit -m "오늘 점심 카드: 내 기록·교사·관리자 (열량·알레르기)"
 
-# ④ Hugging Face Space 에 배포 (GitHub 에는 올라가지 않음)
+# (4) Hugging Face Space 에 배포 (GitHub 에는 올라가지 않음)
 powershell -ExecutionPolicy Bypass -File scripts\deploy_hf.ps1
 ```
 

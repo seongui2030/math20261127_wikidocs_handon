@@ -27,14 +27,19 @@
 D:\AIHub_Data\download\…\1.데이터   (원본: 고치지 않음)
    │  04  --root $D --school 중학교 --out data\aihub_m
    ▼
-data\aihub_m\aihub_A.jsonl · aihub_B.jsonl · aihub_C.jsonl · coverage_after.csv · normalize_report.txt
-   │  21  (A 보정)                       22  (B 그림 문항 고르기 + 그림 자르기, --raw $D)
+data\aihub_m\ 아래
+aihub_A.jsonl · aihub_B.jsonl · aihub_C.jsonl
+coverage_after.csv · normalize_report.txt
+   │                                      │
+   │  21                                  │  22 --raw $D
    ▼                                      ▼
 aihub_A_fixed.jsonl                    aihub_B_sel.jsonl + figures\*.png
    └──────────────┬───────────────────────┘
                   │  sim_session.py 로 단원 점검 → pick_units.py 로 단원 고르기
                   ▼
           load_A.jsonl · load_B.jsonl   →  8장: 06_load_supabase.py 로 적재
+
+21 = A 보정, 22 = B 그림 문항 고르기 + 그림 자르기
 ```
 
 ## 먼저 알아 둘 약속

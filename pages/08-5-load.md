@@ -108,10 +108,10 @@ python check_figs.py data\aihub_m\load_m1\aihub_B_m1.jsonl
 08-2 의 창(주소와 secret 키가 들어 있는 창)에서 실행합니다. 7-3 에서 본 것처럼 **파일마다 한 번씩** 돌립니다.
 
 ```powershell
-# ① 미리보기 (네트워크 안 씀)
+# (1) 미리보기 (네트워크 안 씀)
 python scripts\06_load_supabase.py --file data\aihub_m\load_m1\aihub_A_fixed.jsonl --dry-run
 python scripts\06_load_supabase.py --file data\aihub_m\load_m1\aihub_B_m1.jsonl --dry-run
-# ② 적재
+# (2) 적재
 python scripts\06_load_supabase.py --file data\aihub_m\load_m1\aihub_A_fixed.jsonl
 python scripts\06_load_supabase.py --file data\aihub_m\load_m1\aihub_B_m1.jsonl
 ```

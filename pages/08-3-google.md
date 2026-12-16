@@ -11,8 +11,10 @@
 ```
 학생 ─ [Google로 로그인] ─▶ 우리 앱 /login/start
           ─▶ Supabase /auth/v1/authorize ─▶ 구글 로그인 화면
-          ◀─ ① 구글이 Supabase 로 돌려보냄:  https://〈프로젝트〉.supabase.co/auth/v1/callback
-          ◀─ ② Supabase 가 우리 앱으로 돌려보냄: http://localhost:7860/auth/callback?code=…
+          ◀─ (1) 구글이 Supabase 로 돌려보냄:
+                 https://〈프로젝트〉.supabase.co/auth/v1/callback
+          ◀─ (2) Supabase 가 우리 앱으로 돌려보냄:
+                 http://localhost:7860/auth/callback?code=…
 우리 앱: code 를 Supabase 에 내밀어 이메일 확인 → 명단·역할 확인 → /app
 ```
 

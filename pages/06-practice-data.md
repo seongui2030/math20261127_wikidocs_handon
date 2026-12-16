@@ -3,20 +3,24 @@
 실제 AI Hub 데이터는 이용 신청과 승인이 필요하고, 내려받는 데 시간이 걸리며, 원문을 다른 사람에게 나누어 줄 수 없습니다. 그래서 압축파일에는 AI Hub와 **폴더·파일 이름·JSON 구조가 같은** 예시 데이터를 넣었습니다. 문항은 직접 만든 것이고, 실제 데이터에서 자주 보이는 결함을 일부러 심어 두었습니다. 이 장의 명령은 7장에서 `--root` 하나만 바꾸면 실제 데이터에 그대로 쓸 수 있습니다.
 
 ```
- make_practice_data.py  예시 데이터 160문항 (AI Hub 구조, 결함 심음)                (06-1)
+(06-1) make_practice_data.py  예시 데이터 160문항 (AI Hub 구조, 결함 심음)
         │  practice_data\aihub_sample\3.개방데이터\1.데이터\...\*.zip
         ▼
- 04_normalize_aihub.py  라벨 JSON → 문항 JSONL, A·B·C 등급                          (06-2)
-        │  practice_data\norm\aihub_A.jsonl (114) · aihub_B.jsonl (20) · aihub_C.jsonl (26)
+(06-2) 04_normalize_aihub.py  라벨 JSON → 문항 JSONL, A·B·C 등급
+        │  practice_data\norm\ 아래
+        │  aihub_A.jsonl (114) · aihub_B.jsonl (20) · aihub_C.jsonl (26)
         ├──────────────────────────────┐
         ▼                              ▼
- 21_aihub_fix.py  A 보정 (06-3)    22_aihub_b_figures.py  B 그림 자르기 (06-4)
-        │  aihub_A_fixed.jsonl          │  aihub_B_sel.jsonl (16) + figures\*.png
+(06-3) 21_aihub_fix.py           (06-4) 22_aihub_b_figures.py
+       A 보정                           B 그림 자르기
+        │  aihub_A_fixed.jsonl          │  aihub_B_sel.jsonl (16)
+        │                               │  + figures\*.png
         └──────────────┬───────────────┘
                        ▼
- sim_session.py  가상 학생 한 명이 풀어 보기 · make_demo_school.py  가상 학교 전체  (06-5)
+(06-5) sim_session.py  가상 학생 한 명이 풀어 보기
+       make_demo_school.py  가상 학교 전체
                        ▼
- 06_load_supabase.py  내 학교 DB 에 적재 (8장)
+(8장)  06_load_supabase.py  내 학교 DB 에 적재
 ```
 
 ## 이 장에서 배울 것

@@ -1,16 +1,23 @@
 학교에서 새 학습 도구를 쓰면 언젠가 꼭 이런 질문을 받습니다. "그래서 효과가 있었나요?" 이 장에서는 관리자 통계 화면(`/admin/stats`)으로 그 질문에 답하는 방법을 익힙니다. 답은 "효과가 있었다/없었다" 한 줄이 아닙니다. **얼마나 차이가 났는지, 그 차이가 우연으로도 생길 만한 크기인지, 그리고 아직 무엇을 말할 수 없는지**를 함께 말해야 합니다.
 
 ```
- 풀이 기록 answer_log ──────┐
- 멘토링 기록 mentoring_log ──┼─▶ stats_data()  (app/dashboards.py)
- 학급·명단·쉬는 날·학기 시작 ┘        │
-                                      ├─▶ class_month_table   반 x 월 지표 ─▶ 그래프 4개 · 표 · CSV  (05-1, 05-2)
-                                      │      └─ grade_month_table  학년 x 월 (학생 수로 가중)
-                                      ├─▶ mentoring_effect    ① 도움 받은 학생 vs 같은 상황 비교 집단  (05-3)
-                                      └─▶ class_change        ② 멘토 연결 켜진 반 vs 꺼진 반         (05-5)
-                                                │
-                                                └─ permutation_p · cohen_d · interpret
-                                                   p 값 · 효과 크기 · 판단 문장                       (05-4, 05-5)
+풀이 기록 answer_log
+멘토링 기록 mentoring_log
+학급·명단·쉬는 날·학기 시작
+   │
+   ▼
+stats_data()  (app/dashboards.py)
+   │
+   ├─▶ class_month_table  (05-1, 05-2)
+   │      반 x 월 지표 ─▶ 그래프 4개 · 표 · CSV
+   │      └─ grade_month_table: 학년 x 월 (학생 수로 가중)
+   ├─▶ mentoring_effect  (05-3)
+   │      (1) 도움 받은 학생 vs 같은 상황 비교 집단
+   └─▶ class_change  (05-5)
+          (2) 멘토 연결 켜진 반 vs 꺼진 반
+             │
+             └─ permutation_p · cohen_d · interpret  (05-4, 05-5)
+                p 값 · 효과 크기 · 판단 문장
 ```
 
 계산은 모두 `app/stats.py` 한 파일에 있습니다. 이 파일은 네트워크나 DB에 접근하지 않는 **순수 함수**로만 이루어져 있습니다. 그래서 체험 모드의 가상 학교와 실제 학교 운영 데이터에 **같은 코드**가 쓰입니다. 이 장에서 가상 학교로 익힌 읽는 법을 그대로 여러분 학교 기록에 쓰면 됩니다.

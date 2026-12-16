@@ -238,12 +238,22 @@ create table attempts (
 세 표는 **키로 이어져** 있습니다: 풀이 기록 → 문항 → 단원. "관계형"이라는 이름이 여기서 왔습니다.
 
 ```text
- attempts (풀이 기록)            questions (문항)                units (단원)
- ┌─────────┬───────────┐        ┌───────────┬─────────┐        ┌─────────┬──────────────┐
- │ student │source_ref ├──────▶ │source_ref │ unit_id ├──────▶ │ unit_id │ name_ko      │
- │ s1      │ q003      │        │ q003      │ M23     │        │ M23     │ 삼각형의 작도 │
- └─────────┴───────────┘        └───────────┴─────────┘        └─────────┴──────────────┘
-         외래 키                     기본 키 · 외래 키                 기본 키
+attempts (풀이 기록)
+  student │ source_ref
+  s1      │ q003
+  source_ref = 외래 키 ──▶ questions
+     │
+     ▼
+questions (문항)
+  source_ref │ unit_id
+  q003       │ M23
+  source_ref = 기본 키, unit_id = 외래 키 ──▶ units
+     │
+     ▼
+units (단원)
+  unit_id │ name_ko
+  M23     │ 삼각형의 작도
+  unit_id = 기본 키
 ```
 
 > 실제 앱의 `questions` 표는 `id`(UUID) 를 기본 키로 쓰고 `(source, source_ref)` 에는 `unique` 를 겁니다. 여기서는 간단히 하려고 `(source, source_ref)` 를 바로 기본 키로 했습니다. 둘 다 "같은 원본 문항이 두 번 들어가지 않는다"는 점은 같습니다.
@@ -320,7 +330,8 @@ Prefer: resolution=ignore-duplicates     ← 겹치면 건드리지 않기 (기�
 7번 결과처럼 표의 한 행은 JSON 객체 하나, 여러 행은 JSON 배열이 됩니다. 이 앱이 Supabase 에서 표를 읽을 때 받는 응답이 정확히 이 모양입니다. 정리하면 이 앱의 데이터는 이렇게 돕니다.
 
 ```text
-JSONL 파일 ─(한 줄씩 읽기·POST)─▶ 표 ─(GET 응답)─▶ JSON ─▶ 파이썬 list[dict] ─▶ 학생 화면
+JSONL 파일 ─(한 줄씩 읽기·POST)─▶ 표 ─(GET 응답)─▶ JSON
+  ─▶ 파이썬 list[dict] ─▶ 학생 화면
 ```
 
 

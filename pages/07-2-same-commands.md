@@ -29,13 +29,13 @@ Test-Path "$D\Training\02.라벨링데이터"      # True 가 나와야 합니�
 실제로 입력할 명령은 다음과 같습니다.
 
 ```powershell
-# ① 정규화: 중학교 라벨 zip 만 읽는다
+# (1) 정규화: 중학교 라벨 zip 만 읽는다
 python scripts\04_normalize_aihub.py --root $D --out data\aihub_m --school 중학교
 
-# ② A 문항 보정 (손 보정 파일이 아직 없으면 없는 파일 이름을 주면 됩니다)
+# (2) A 문항 보정 (손 보정 파일이 아직 없으면 없는 파일 이름을 주면 됩니다)
 python scripts\21_aihub_fix.py --src data\aihub_m\aihub_A.jsonl --out data\aihub_m\aihub_A_fixed.jsonl --ov data\aihub_m\none.jsonl
 
-# ③ B 그림 문항: 고를 단원을 꼭 적는다 (07-3 에서 단원을 고르는 법)
+# (3) B 그림 문항: 고를 단원을 꼭 적는다 (07-3 에서 단원을 고르는 법)
 python scripts\22_aihub_b_figures.py --src data\aihub_m\aihub_B.jsonl --out data\aihub_m\aihub_B_sel.jsonl --ov data\aihub_m\none.jsonl --units M17,M22,M23,M24,M25,M26,M30,M33,M34 --raw $D --fig-dir data\aihub_m\figures
 ```
 
