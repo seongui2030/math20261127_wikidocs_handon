@@ -130,7 +130,7 @@ MENTEE_GAIN, MENTOR_GAIN = 0.5, 0.1                 # 도움 받은 학생·가�
 먼저 결과를 출력할 `school_stats.py` 를 프로젝트 폴더에 만듭니다(05-4의 `try_stats.py` 와 비슷합니다).
 
 ```python
-# school_stats.py : 가상 학교 db.json 하나를 읽어 ①·② 효과를 출력 (python school_stats.py <db.json>)
+# school_stats.py : 가상 학교 db.json 하나를 읽어 (1)·(2) 효과를 출력 (python school_stats.py <db.json>)
 import json, sys
 from app import stats as S
 
@@ -142,7 +142,7 @@ on = {c["class_id"] for c in db["class_settings"] if c["mentoring_on"]}
 eff = S.mentoring_effect(db["answer_log"], db["mentoring_log"], students, on)
 chg = S.class_change(db["answer_log"], students, on)
 print(f"풀이 {len(db['answer_log'])}줄, 멘토링 {len(db['mentoring_log'])}번")
-for name, e, a, b in (("① 도움 vs 비교", eff, "mentored", "comparison"), ("② 켜진 반 vs 꺼진 반", chg, "on", "off")):
+for name, e, a, b in (("(1) 도움 vs 비교", eff, "mentored", "comparison"), ("(2) 켜진 반 vs 꺼진 반", chg, "on", "off")):
     print(f"{name}: {e[a]['n']}건 {e[a]['gain'] * 100:+.1f}%p / {e[b]['n']}건 {e[b]['gain'] * 100:+.1f}%p"
           f"  차이 {e['diff'] * 100:+.1f}%p  p = {e['p']:.3f}  d = {e['d']:.2f}")
 ```

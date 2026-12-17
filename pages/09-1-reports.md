@@ -113,7 +113,7 @@ def should_hide(reports: list[dict]) -> bool:
 
 ```
 qid,source,source_ref,unit_id,difficulty,status,hidden,reporters,kinds,notes,last_at
-EX_중등_1_000001,aihub,EX_중등_1_000001,M04,low,new,no,1,answer:1,정답이 ③ 같아요,2026-12-10T13:51:10+09:00
+EX_중등_1_000001,aihub,EX_중등_1_000001,M04,low,new,no,1,answer:1,정답이 (3) 같아요,2026-12-10T13:51:10+09:00
 ```
 
 `tools\review\report_lookup.py` 는 이 CSV 를 읽어, 내 PC 의 **적재 파일**(DB 에 올린 그 파일)에서 원본 문항을 찾아 한 문서로 묶습니다. DB 에 접속하지 않습니다. 실제 학교에서는 `--files` 없이 실행하면 앱과 같은 파일 목록에서 찾습니다. 예시 데이터로 연습할 때는 파일을 지정합니다.
@@ -133,7 +133,7 @@ python tools\review\report_lookup.py data\review\reports.csv --files practice_da
 ```
 ## 1. EX_중등_1_000001
 - 신고: answer 1 · 신고자 1명 · 최근 2026-12-10T13:51:10+09:00
-- 메모: 정답이 ③ 같아요
+- 메모: 정답이 (3) 같아요
 - 원본 파일: aihub_A.jsonl
 - 고치는 방법: AI Hub A: … 손 보정 … -> python scripts/21_aihub_fix.py -> (사용자) 06_load_supabase.py … --refresh --with-solution
   (제외했으면 07 퇴역, A·B 두 파일 함께) -> Space 재시작

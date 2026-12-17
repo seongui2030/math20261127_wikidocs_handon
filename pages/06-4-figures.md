@@ -61,7 +61,7 @@ m1_000042_1.png  m1_000046_1.png  m1_000048_1.png … m1_000080_1.png
 {
  "source_ref": "EX_중등_1_000042", "unit_id": "M17", "qtype": "multiple_choice",
  "stem_md": "다음 좌표평면 위의 점 P 의 좌표는?",
- "choices": ["① $(2, 3)$", "② $(2, -3)$", "③ $(-2, -3)$", "④ $(-2, 3)$", "⑤ $(-3, 2)$"],
+ "choices": ["\u2460 $(2, 3)$", "\u2461 $(2, -3)$", "\u2462 $(-2, -3)$", "\u2463 $(-2, 3)$", "\u2464 $(-3, 2)$"],
  "answer": "2",
  "figure_description": "좌표평면 위에 눈금이 그려져 있고 한 점 P 가 표시된 그림",
  "figure_path": "aihub/b/m1_000042_1.png",
@@ -81,14 +81,14 @@ m1_000042_1.png  m1_000046_1.png  m1_000048_1.png … m1_000080_1.png
 SKIP_FLAGS = {"choices_are_figures": "보기가 그림", "mc_without_choices": "객관식인데 보기 없음",
               "multi_answer": "답 여러 개", "solution_missing": "해설 없음", "solution_broken": "해설 깨짐"}
 ...
-        why = o.get("exclude")                                          # ① 손 보정의 exclude
+        why = o.get("exclude")                                          # (1) 손 보정의 exclude
         boxes = m.get("figure_boxes") or []
         if not why:
-            why = next((skip[f] for f in m.get("flags", []) if f in skip), None)     # ② 04가 남긴 표시
+            why = next((skip[f] for f in m.get("flags", []) if f in skip), None)     # (2) 04가 남긴 표시
         if not why and (not boxes or any(b.get("class") != "문항(이미지)" for b in boxes)):
-            why = "그림 상자가 문제 쪽이 아님(정답·보기 그림)" if boxes else "그림 상자 없음"   # ③ 상자 확인
+            why = "그림 상자가 문제 쪽이 아님(정답·보기 그림)" if boxes else "그림 상자 없음"   # (3) 상자 확인
         if not why and not o.get("include"):
-            why = apply_rules(r, o, cnt, a.strict)                      # ④ 21과 같은 규칙 R1~R6
+            why = apply_rules(r, o, cnt, a.strict)                      # (4) 21과 같은 규칙 R1~R6
         ...
         if why:
             excluded.append({"source_ref": r["source_ref"], "unit_id": r["unit_id"], "reason": why})

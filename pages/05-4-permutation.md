@@ -112,7 +112,7 @@ def cohen_d(a: list[float], b: list[float]) -> float | None:
 프로젝트 폴더(`D:\연수\math-ai-tutor-2022`)에 `try_stats.py` 를 만들고 아래 내용을 붙여 넣습니다. 체험 모드를 한 번 켜서 `practice_data\demo_school\db.json` 이 만들어져 있어야 합니다(02-1).
 
 ```python
-# try_stats.py : 화면의 ① 멘토링 효과를 직접 계산하고, 향상 값을 CSV 로 저장
+# try_stats.py : 화면의 (1) 멘토링 효과를 직접 계산하고, 향상 값을 CSV 로 저장
 import json
 from datetime import date
 from app import stats as S

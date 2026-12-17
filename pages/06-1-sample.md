@@ -72,10 +72,10 @@ practice_data\aihub_sample\3.개방데이터\1.데이터\
   { "class_name": "문항(이미지)", "class_info_list": [
       { "Type_value": [[40.0, 72.0, 340.0, 372.0]],
         "text_description": "좌표평면 위에 눈금이 그려져 있고 한 점 P 가 표시된 그림" } ] },
-  { "class_name": "정답(텍스트)", "class_info_list": [ { "text_description": "② $(2, -3)$", ... } ] },
+  { "class_name": "정답(텍스트)", "class_info_list": [ { "text_description": "\u2461 $(2, -3)$", ... } ] },
   { "class_name": "오답(텍스트)", "class_num": 2, "class_info_list": [
-      { "text_description": "① $(2, 3)$ ③ $(-2, -3)$", ... },
-      { "text_description": "④ $(-2, 3)$ ⑤ $(-3, 2)$", ... } ] },
+      { "text_description": "\u2460 $(2, 3)$ \u2462 $(-2, -3)$", ... },
+      { "text_description": "\u2463 $(-2, 3)$ \u2464 $(-3, 2)$", ... } ] },
   { "class_name": "해설(텍스트)", "class_info_list": [ { "text_description": "점 P 에서 $x$ 축에 내린 수선이 ...", ... } ] }
  ]
 }
@@ -113,9 +113,9 @@ practice_data\aihub_sample\3.개방데이터\1.데이터\
 | 나머지 | 결함 | 예 (M04) | 잡는 곳 |
 |---|---|---|---|
 | 0 | 없음 | `다음을 계산하시오. $(-11)+11$` | |
-| 1 | 소문항 번호가 남음 | `다음을 계산하시오. ② $(-9)+3$` (초등은 `보세요. 8 $…$`) | 21 R1 (초등은 21 `--strict` R1b) |
+| 1 | 소문항 번호가 남음 | `다음을 계산하시오.` ② `$(-9)+3$` (초등은 `보세요. 8 $…$`) | 21 R1 (초등은 21 `--strict` R1b) |
 | 2 | 객관식 정답 상자에 번호가 빠짐 | 정답 상자 `$16$` (① 이 없음) | 04 정답 번호 추론 |
-| 3 | 주관식 정답 앞에 번호 | 정답 `③ $3$` | 21 R2 |
+| 3 | 주관식 정답 앞에 번호 | 정답 ③ `$3$` | 21 R2 |
 | 4 | 소수점 뒤 띄어쓰기 | `$(-2. 7)+0. 9$` | 04 |
 | 5 | HTML 껍데기 | `<div>다음을 계산하시오. …</div>` (U12는 HTML 표) | 04 |
 | 6 | 오답 상자 하나가 빠짐 | 보기가 넷뿐 | 04 → **C 등급** |
@@ -151,7 +151,7 @@ def stem_text(q: dict) -> str:
     elem = q["school"] == "초등학교"
     body = f"{instr} ${expr}$" if expr else instr
     if k == 1 and expr:                                 # 소문항 번호
-        body = f"{instr} 8 ${expr}$" if elem else f"{instr} ② ${expr}$"
+        body = f"{instr} 8 ${expr}$" if elem else f"{instr} \u2461 ${expr}$"
     elif k == 4 and q["unit"] == "M04":                 # 소수점 뒤 띄어쓰기
         body = body.replace(".", ". ").replace("시오. ", "시오.")
     elif k == 5 and q["unit"] != "U12":                 # HTML 껍데기

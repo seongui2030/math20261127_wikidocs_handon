@@ -192,7 +192,7 @@ python step3_tables.py
 6) 있으면 고치고 없으면 넣기 (UPSERT: INSERT … ON CONFLICT)
    q004 난이도: mid / 문항 수: 5
 7) 표 -> JSON (앱이 Supabase 에서 받는 모양)
-   [{"source_ref": "q003", "unit_id": "M23", "choices": ["① 0", "② 1", "③ 2", "④ 3", "⑤ 무수히 많다"]}]
+   [{"source_ref": "q003", "unit_id": "M23", "choices": ["\u2460 0", "\u2461 1", "\u2462 2", "\u2463 3", "\u2464 무수히 많다"]}]
 ```
 
 ### 3-1. 표 만들기: 스키마
