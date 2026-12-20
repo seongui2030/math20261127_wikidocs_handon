@@ -55,8 +55,8 @@
 ## 이 장의 구성
 
 - [[01-1. 이 책의 사용법과 1권과의 관계]]
-- [[516639]]
-- [[01-3-install-test]]
+- [01-2. 압축 풀기와 VS Code 열기: Expand-Archive](https://wikidocs.net/516639)
+- [01-3. 패키지 설치와 자체 테스트](https://wikidocs.net/516640)
 - [01-4. 내 GitHub 저장소로 만들기](https://wikidocs.net/516641)
 - [01-5. 환경변수와 설정 위치 한눈에 보기](https://wikidocs.net/516642)
 
