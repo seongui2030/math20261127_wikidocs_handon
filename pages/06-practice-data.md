@@ -33,11 +33,11 @@
 
 ## 이 장의 구성
 
-- [06-1. AI Hub 구조의 예시 데이터](https://wikidocs.net/516666)
-- [06-2. 정규화 실습: 04_normalize_aihub.py](https://wikidocs.net/516667)
-- [06-3. 보정 실습: 심어 둔 결함 찾기](https://wikidocs.net/516668)
-- [06-4. 그림 문항 실습: 22_aihub_b_figures.py](https://wikidocs.net/516669)
-- [06-5. 시뮬레이션과 가상 학교 만들기](https://wikidocs.net/516670)
+- [[06-1. AI Hub 구조의 예시 데이터]]
+- [[06-2. 정규화 실습: 04_normalize_aihub.py]]
+- [[06-3. 보정 실습: 심어 둔 결함 찾기]]
+- [[06-4. 그림 문항 실습: 22_aihub_b_figures.py]]
+- [[06-5. 시뮬레이션과 가상 학교 만들기]]
 
 ## 준비
 
